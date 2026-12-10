@@ -3,7 +3,7 @@
 ## Experience
 
 - Warm ivory background, ink outlines, lavender/peach/blue accents, self-hosted Inter and Caveat.
-- One original illustrated hero and nine distinct vector concept illustrations.
+- Three original page illustrations for Home, Work, and Resume, plus nine distinct vector concept illustrations.
 - Alternating featured stories for Deployee, FACETRO, and ACC.
 - Plain-language introductions before technical detail in every case study.
 - All nine existing projects retained in both languages; work, education, credentials, and two earlier projects on Resume.
@@ -23,7 +23,7 @@ The two earlier projects come from the supplied original CV: the KKN Desa Gandu 
 ## Verification
 
 - Content check and production build pass: 9 bilingual case studies, 24 content pages plus root and 404.
-- Static audit: 432 internal links and 145 asset references resolve; image alt text, equivalent language destinations, HTML language, and heading/fragment targets checked.
+- Static audit: 432 internal links and 149 asset references resolve; image alt text, equivalent language destinations, HTML language, and heading/fragment targets checked.
 - Browser: EN/ID on homepage and case study, Space-key switching, remembered language on return to root, and the Research project filter verified.
 - Responsive QA uses real browser-rendered iframes at 360, 390, 768, 1024, and 1440 px across Home, Work, Resume, Deployee, and ACC in both languages. All 50 combinations pass the horizontal-overflow check. This is layout QA, not physical-device coverage.
 - JavaScript-disabled archive and native EN/ID navigation verified in the browser. Denied-storage click handling and root redirect verified against the shipped JavaScript using Node VM. An opaque-origin browser sandbox frame could not be used for that storage test.
@@ -35,3 +35,9 @@ The two earlier projects come from the supplied original CV: the KKN Desa Gandu 
 The Netlify assets cache was changed from a one-year immutable policy on stable filenames to revalidation, so stylesheet and script replacements can reach returning visitors. The development server accepts the preview host/port flags. No runtime framework or package dependencies were introduced.
 
 The pre-existing `npm run new` scaffold is retained unchanged; use the documented bilingual data/Markdown structure for content updates.
+
+## Revision: illustrated Work and Resume
+
+Added distinct Work and Resume header illustrations and replaced the Home image with a transparent-background version. Website and illustration canvases use exactly `#FAF8F2`. Existing pastel accents remain on the objects and content panels. Project text, navigation, filtering, and the EN/ID switch remain unchanged.
+
+Revision checks: content validation and build pass; 432 internal links and 149 asset references resolve. Home/Work/Resume were rendered in both languages at 360, 390, 768, 1024 and 1440 px (30 combinations): no horizontal overflow, all three page images load, and computed page/image backgrounds match `rgb(250, 248, 242)`. Work locale switching was rechecked.

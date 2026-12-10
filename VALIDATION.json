@@ -4,7 +4,7 @@
   "html_pages_including_root_and_404": 26,
   "bilingual_case_studies": 9,
   "internal_links_valid": 432,
-  "asset_references_valid": 145,
+  "asset_references_valid": 149,
   "responsive_combinations": 50,
   "responsive_overflow_failures": 0,
   "browser_verified": [
@@ -27,5 +27,15 @@
     "No Lighthouse or field Core Web Vitals measurement",
     "Physical mobile devices and screen readers not tested",
     "External product uptime not checked"
+  ],
+  "revision": "work-resume-illustrations",
+  "background": "#FAF8F2",
+  "revision_responsive_combinations": 30,
+  "revision_responsive_failures": 0,
+  "revision_browser_verified": [
+    "Home, Work, and Resume illustration loading",
+    "Body and illustration CSS backgrounds equal rgb(250, 248, 242)",
+    "30 EN/ID page and viewport combinations without horizontal overflow",
+    "Work locale switch and illustration caption"
   ]
 }
