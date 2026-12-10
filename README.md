@@ -1,58 +1,47 @@
-# Fauzi Portfolio
+# Fauzi Portfolio — Sketch Redesign
 
-A static bilingual portfolio built for Netlify. Content is organized by project and language so updates do not require editing templates.
+Static, bilingual portfolio inspired by the supplied LinkedIn carousel: warm paper, bold type, handwritten annotations, an original hero illustration, and nine distinct explanatory project covers.
 
-## Project structure
+## Run
 
-```text
-src/
-├── data/
-│   ├── site.json          # profile, capabilities, credentials, contact
-│   └── projects.json      # shared project metadata and card copy
-├── images/
-│   └── projects/<slug>/   # cover and article resources
-├── portfolio/<slug>/
-│   ├── en.md              # English article
-│   └── id.md              # Indonesian article
-├── styles/global.css
-└── templates/base.html
+Requires Node.js 20 or newer. No npm dependency installation is needed.
 
-public/
-├── resume.pdf
-├── credentials/
-└── site.js
-```
-
-## Run locally
-
-```bash
+```sh
 npm run check
 npm run dev
 ```
 
-Open `http://localhost:4173`.
+Open `http://127.0.0.1:4173`. The site defaults to English. The EN/ID switch preserves the equivalent route and remembers the choice when browser storage is available.
 
-## Production build
+## Build and deploy
 
-```bash
+```sh
+npm run check
 npm run build
 ```
 
-Netlify publishes `dist/` using `netlify.toml`.
+The `dist/` directory is ready for static hosting. For Netlify, use build command `npm run build` and publish directory `dist`, or upload the contents of the included `dist/` folder to Netlify's manual deploy flow. This delivery does not replace the existing live Netlify deployment.
 
-## Update a project
+The canonical URL is `https://mkfauz.netlify.app`, taken from the supplied current CV. Change `siteUrl` in `src/data/site.json` if using another domain.
 
-1. Edit common metadata and card copy in `src/data/projects.json`.
-2. Edit the article in `src/portfolio/<slug>/en.md` and `id.md`.
-3. Put screenshots or diagrams in `src/images/projects/<slug>/`.
-4. Reference an image from Markdown:
+## Update content
 
-```md
-![Useful alt text](/assets/images/projects/<slug>/image.webp "A caption that explains what the reader should notice.")
-```
+- `src/data/site.json`: profile, proof points, experience, earlier projects, education-related copy, and credentials.
+- `src/data/projects.json`: project metadata, bilingual introductions, outcomes, statuses, alt text, and captions.
+- `src/portfolio/<slug>/en.md` and `id.md`: long-form case studies.
+- `src/images/projects/<project>/`: explanatory concept covers and existing product screenshots.
+- `public/resume.pdf`: the supplied Software Engineer CV dated 8 December 2026, in English. Both locales label its language explicitly.
+- `public/fonts/`: self-hosted Inter and Caveat, with their OFL license files.
 
-5. Run `npm run check && npm run build`.
+Keep both languages updated together. Product and technology names remain unchanged where appropriate. Keep dataset counts, estimates, observed outcomes, current work, and qualification candidates clearly distinguished.
 
-## Important content rule
+## Routes
 
-Current implementation, deployed work, prototypes, research collaboration, and roadmap items must remain clearly labeled. A portfolio is supposed to reduce ambiguity, not manufacture it with prettier typography.
+- `/en/`, `/id/`
+- `/<locale>/work/`
+- `/<locale>/work/<slug>/`
+- `/<locale>/resume/`
+
+The existing `/work/*` and `/resume` Netlify redirects are retained.
+
+See `REDESIGN_NOTES.md` for the delivered scope and validation limits.

@@ -1,3 +1,7 @@
+## What supports a market signal?
+
+A screening result is easier to inspect when the supporting data and context stay attached. EventAlpha is an R&D project exploring that workflow. This story covers the software architecture and experiments already worked on; it does not present a proven investment outcome.
+
 ## The product question
 
 EventAlpha is an R&D product for **Indonesian stock recommendations**, not a brokerage or trading-execution application. The current product question is narrower than the original platform idea: can several understandable evidence streams help a user decide what deserves further attention without turning the result into a magical buy button?

@@ -1,3 +1,7 @@
+## Jalankan kebutuhan utama secara lokal
+
+Seseorang tidak seharusnya perlu menunggu internet hanya untuk mencatat presensi. Controller ini menangani kredensial, catatan, dan aksi perangkat secara lokal. Tujuannya instalasi lebih kecil dengan ketergantungan eksternal lebih sedikit, sementara validasi lapangan dan antarmuka layar masih menjadi pekerjaan R&D.
+
 ## Batasan operasional
 
 Tidak semua deployment presensi dapat mengandalkan koneksi cloud yang stabil atau backend yang selalu aktif. Prototipe ini mengeksplorasi unit operasional yang lebih kecil: satu controller ESP32 yang dapat mengautentikasi pengguna, menyimpan record, mengelola credential, mengontrol relay, dan menyediakan administrasi secara lokal.
@@ -26,6 +30,10 @@ Pekerjaan saya berfokus pada firmware standalone dan workflow operasional lokal:
 ## Mengapa local-first
 
 Operasi local-first menjaga workflow presensi utama tetap tersedia ketika internet tidak dapat digunakan. Pendekatan ini juga mengurangi jumlah service eksternal untuk instalasi kecil. Trade-off-nya adalah synchronization, backup, fleet management, dan remote observability masih memerlukan desain tambahan sebelum sistem menjadi produk production yang lebih besar.
+
+## Anggaran hardware yang lebih kecil
+
+Desainnya juga mengeksplorasi perpindahan dari prototipe biometrik berbasis Raspberry Pi ke perangkat presensi dan otomasi ruangan berbasis ESP32. Estimasi terdokumentasi berubah dari Rp5,06 juta menjadi Rp583.500 per unit. Angka ini adalah estimasi hardware, bukan penghematan production yang terukur atau perbandingan seluruh biaya operasi.
 
 ## Status saat ini
 

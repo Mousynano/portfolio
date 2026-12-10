@@ -1,0 +1,31 @@
+{
+  "date": "2026-12-10",
+  "content_pages": 24,
+  "html_pages_including_root_and_404": 26,
+  "bilingual_case_studies": 9,
+  "internal_links_valid": 432,
+  "asset_references_valid": 145,
+  "responsive_combinations": 50,
+  "responsive_overflow_failures": 0,
+  "browser_verified": [
+    "EN/ID homepage",
+    "EN/ID equivalent case-study path",
+    "Space-key switch activation",
+    "remembered language on root navigation",
+    "Research filter count",
+    "no-JavaScript archive and language navigation"
+  ],
+  "node_verified": [
+    "content check",
+    "production build",
+    "client and build syntax",
+    "denied-storage locale handler",
+    "denied-storage root redirect"
+  ],
+  "limitations": [
+    "No live Netlify deployment performed",
+    "No Lighthouse or field Core Web Vitals measurement",
+    "Physical mobile devices and screen readers not tested",
+    "External product uptime not checked"
+  ]
+}

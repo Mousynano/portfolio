@@ -1,3 +1,7 @@
+## Belajar melewati rintangan
+
+Dalam lingkungan simulasi, agen mencoba aksi dan belajar dari hasilnya. Kolaborasi ini membandingkan pendekatan menghindari rintangan. Peran saya pada pengujian program, persiapan reproduksibilitas, dan penulisan teknis, sedangkan implementasi algoritme utama dikerjakan tim riset.
+
 ## Ruang lingkup kolaborasi
 
 Draft riset ini membandingkan pendekatan DQN, DDQN, dan D3QN untuk collision avoidance. Proyek ditampilkan sebagai research collaboration karena optimization framework dan implementasi software utama dikembangkan oleh contributor lain.

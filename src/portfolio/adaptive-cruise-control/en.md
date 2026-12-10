@@ -1,3 +1,7 @@
+## The question in plain language
+
+Imagine a car following another car. When the vehicle ahead changes speed, how should the following car respond? This research uses simulation to compare ways of tuning that response, checking both control performance and safety-related behavior. It is a software experiment, not a vehicle tested on a public road.
+
 ## Research question
 
 Adaptive cruise control has to regulate following behavior without reducing the problem to a single “best” objective value. The current study asks how a canonical Differential Evolution baseline and several modern DE-family variants behave when tuning a PID-based controller under repeated optimization, dynamic-response, robustness, and safety evaluation.

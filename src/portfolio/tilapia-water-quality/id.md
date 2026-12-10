@@ -1,6 +1,10 @@
+## Dari pembacaan ke penjelasan yang bisa dipertanggungjawabkan
+
+Pembacaan sensor adalah pengamatan, bukan kesimpulan lengkap tentang sistem budidaya. Pekerjaan saya dalam kolaborasi ini berkaitan dengan framing, review, dan penjelasan studi. Ilustrasi konsepnya tidak menyatakan bahwa pengujian pada hewan telah dilakukan.
+
 ## Ruang lingkup kolaborasi
 
-Studi submitted ini mengeksplorasi monitoring sensor dan fuzzy logic untuk menginterpretasikan kondisi kualitas air pada budidaya tilapia. Implementasi embedded dan pengembangan sistem utama dipimpin oleh author lain, sehingga halaman ini berfokus pada kontribusi riset dan publikasi saya.
+Studi kolaboratif ini mengeksplorasi monitoring sensor dan fuzzy logic untuk menginterpretasikan kondisi kualitas air pada budidaya tilapia. Implementasi embedded dan pengembangan sistem utama dipimpin oleh author lain, sehingga halaman ini berfokus pada kontribusi riset dan publikasi saya.
 
 ## Kontribusi saya
 
@@ -14,4 +18,4 @@ Proyek ini menunjukkan pekerjaan pada persimpangan engineering dan research comm
 
 ## Status
 
-Manuskrip berstatus submitted. Ringkasan portfolio ini tidak mempublikasikan paper yang belum terbit atau mengklaim bahwa proses peer review telah selesai.
+Halaman ini menjelaskan kolaborasi riset dan kontribusi saya yang terdokumentasi. Status submission atau peer review terkini belum dipastikan dari materi yang ditinjau untuk pembaruan portfolio, sehingga tidak ada klaim tahap publikasi.

@@ -1,26 +1,11 @@
-# Netlify deployment
+# Deployment
 
-## Recommended: deploy from a private Git repository
+Run `npm run check` and `npm run build` with Node.js 20+. Publish `dist/` as a static website.
 
-1. Push this project to a private GitHub repository.
-2. In Netlify, choose **Add new project → Import an existing project**.
-3. Netlify reads the build settings from `netlify.toml`:
+Netlify's included configuration uses `npm run build` and `dist`. The included build can also be deployed manually by uploading the contents of `dist/`.
 
-```text
-Build command: npm run build
-Publish directory: dist
-Node version: 22
-```
+Set `siteUrl` in `src/data/site.json` to the real public domain before rebuilding if it differs from the current CV's `https://mkfauz.netlify.app`.
 
-4. Deploy.
-5. After Netlify assigns the production domain, set `siteUrl` in `src/data/site.json` to the final origin, for example:
+A local development server is available with `npm run dev` at `http://127.0.0.1:4173`. Optional `--host` and `--port` flags are supported.
 
-```json
-"siteUrl": "https://your-site.netlify.app"
-```
-
-6. Deploy once more. This enables absolute canonical URLs, Open Graph images, alternate-language links, and `sitemap.xml`.
-
-## Manual Netlify Drop
-
-Use the separate Netlify bundle and upload its extracted contents to Netlify Drop. The bilingual pages, resume, certificates, and project images are already inside the bundle.
+This package has not been published to the existing Netlify site.

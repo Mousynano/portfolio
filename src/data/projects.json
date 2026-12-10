@@ -9,14 +9,14 @@
       "id": "Agustus 2026 – Sekarang"
     },
     "role": {
-      "en": "Intern · Software Engineering / Infrastructure",
-      "id": "Intern · Software Engineering / Infrastruktur"
+      "en": "IT Infrastructure Intern · Primary implementer",
+      "id": "IT Infrastructure Intern · Implementer utama"
     },
     "organization": "PT Sakura System Solutions",
     "progression": "production",
     "progressionLabel": {
-      "en": "Internal Production Pilot",
-      "id": "Pilot Production Internal"
+      "en": "Internal pilot · V2 qualification",
+      "id": "Pilot internal · Kualifikasi V2"
     },
     "categories": [
       "backend",
@@ -26,26 +26,40 @@
     "homeOrder": 1,
     "cover": "/assets/images/projects/deployee/cover.svg",
     "summary": {
-      "en": "An internal deployment framework built around a server-agent model for environments where client configuration, networking constraints, rollback, and day-two operations matter more than a one-click demo.",
-      "id": "Framework deployment internal berbasis model server-agent untuk environment yang menempatkan konfigurasi client, constraint jaringan, rollback, dan operasi setelah deployment sebagai masalah utama, bukan sekadar demo satu klik."
+      "en": "Updating one server is simple. Updating several, each with different settings and network rules, needs a little more coordination.",
+      "id": "Memperbarui satu server cukup mudah. Saat setiap server punya pengaturan dan aturan jaringan berbeda, dibutuhkan koordinasi yang lebih rapi."
     },
     "contribution": {
-      "en": "Acted as the primary implementer and technical decision-maker for the PoC: architecture, outbound-oriented agent communication, deployment state, configuration and exposure modes, logs/resources, recovery flows, and production pilot setup.",
-      "id": "Menjadi implementer utama dan technical decision-maker untuk PoC: arsitektur, komunikasi agent berorientasi outbound, deployment state, mode konfigurasi dan exposure, log/resource, recovery flow, serta setup pilot production."
+      "en": "Designed and implemented the Go server-agent architecture, deployment workflows, state persistence, runtime operations, and internal integration.",
+      "id": "Merancang dan mengimplementasikan arsitektur server-agent Go, alur deployment, penyimpanan state, operasi runtime, dan integrasi internal."
     },
     "cardCta": {
-      "en": "Explore the deployment framework",
-      "id": "Jelajahi deployment framework"
+      "en": "Read the story",
+      "id": "Baca ceritanya"
     },
     "tags": [
-      "Linux",
+      "Go",
+      "React",
       "Docker",
-      "Compose",
-      "NGINX",
-      "Deployment Automation",
-      "Agent Architecture",
-      "Rollback"
-    ]
+      "Deployment systems"
+    ],
+    "outcome": {
+      "en": "An internal delivery system spanning two servers and three agents in the documented rollout. New builds are qualified separately.",
+      "id": "Sistem pengiriman software internal pada dua server dan tiga agen dalam rollout terdokumentasi. Build baru dikualifikasi secara terpisah."
+    },
+    "kicker": {
+      "en": "Helping software reach its destination",
+      "id": "Membantu software sampai ke tujuannya"
+    },
+    "coverAlt": {
+      "en": "A software package coordinated from a control desk to different server destinations.",
+      "id": "Paket software yang dikoordinasikan dari meja kontrol ke beberapa tujuan server."
+    },
+    "coverCaption": {
+      "en": "One application definition, different deployment targets. An illustration of the coordination problem.",
+      "id": "Satu definisi aplikasi, beberapa target deployment. Ilustrasi persoalan koordinasinya."
+    },
+    "updated": "2026-12-10"
   },
   {
     "slug": "facetro",
@@ -74,27 +88,41 @@
     "featured": true,
     "cover": "/assets/images/projects/facetro/cover.svg",
     "summary": {
-      "en": "A face-recognition attendance and access platform deployed across university environments, integrating backend services, ML inference, storage, reporting, and edge devices.",
-      "id": "Platform presensi dan akses berbasis face recognition yang dideploy di lingkungan universitas, mengintegrasikan backend, ML inference, storage, reporting, dan edge device."
+      "en": "Behind a door that opens or an attendance record that appears, several services and devices have to work together.",
+      "id": "Di balik pintu yang terbuka atau catatan presensi yang muncul, beberapa layanan dan perangkat harus bekerja bersama."
     },
     "contribution": {
-      "en": "Modularized backend services, developed operational APIs and reporting workflows, integrated Google SSO and protected object storage, and supported the migration from Google Cloud Platform to Huawei Atlas edge infrastructure.",
-      "id": "Memodularisasi backend, mengembangkan API dan workflow reporting, mengintegrasikan Google SSO serta protected object storage, dan mendukung migrasi dari Google Cloud Platform ke infrastruktur edge Huawei Atlas."
+      "en": "Built backend APIs and reporting, separated service responsibilities, integrated storage, and collaborated on access-device changes and cloud-to-edge migration.",
+      "id": "Membangun API dan pelaporan, memisahkan tanggung jawab layanan, mengintegrasikan storage, serta berkolaborasi pada perubahan perangkat akses dan migrasi cloud ke edge."
     },
     "cardCta": {
-      "en": "Explore the production system",
-      "id": "Jelajahi sistem production"
+      "en": "Read the story",
+      "id": "Baca ceritanya"
     },
     "tags": [
       "Node.js",
-      "REST API",
       "Docker",
-      "NGINX",
-      "MinIO",
-      "Google SSO",
-      "Huawei Atlas"
+      "MySQL",
+      "MinIO"
     ],
-    "homeOrder": 2
+    "homeOrder": 2,
+    "outcome": {
+      "en": "Production backend and reporting work supporting university operations, including workflows for 107 employees.",
+      "id": "Backend production dan pelaporan yang mendukung operasi universitas, termasuk alur kerja untuk 107 pegawai."
+    },
+    "kicker": {
+      "en": "Making everyday access work",
+      "id": "Membuat akses sehari-hari berjalan"
+    },
+    "coverAlt": {
+      "en": "A person approaching an access door, with a card reader and connected service records.",
+      "id": "Seseorang mendekati pintu akses, dengan pembaca kartu dan catatan layanan yang terhubung."
+    },
+    "coverCaption": {
+      "en": "People at the door; services behind the scenes. The whole workflow matters.",
+      "id": "Orang di depan pintu; layanan di belakangnya. Seluruh alurnya perlu bekerja."
+    },
+    "updated": "2026-12-10"
   },
   {
     "slug": "magangradar",
@@ -109,7 +137,10 @@
       "en": "Software Engineer",
       "id": "Software Engineer"
     },
-    "organization": "Independent product",
+    "organization": {
+      "en": "Independent product",
+      "id": "Produk mandiri"
+    },
     "progression": "public",
     "progressionLabel": {
       "en": "Public Product",
@@ -123,16 +154,16 @@
     "featured": false,
     "cover": "/assets/images/projects/magangradar/cover.svg",
     "summary": {
-      "en": "A CV-aware internship prioritization platform that compares a candidate profile against 21,985 opportunities and explains which roles deserve attention first.",
-      "id": "Platform prioritas magang berbasis CV yang membandingkan profil kandidat dengan 21.985 lowongan dan menjelaskan posisi mana yang paling layak diprioritaskan."
+      "en": "A long list of internships is a starting point. MagangRadar helps turn your CV and that list into a more useful shortlist.",
+      "id": "Daftar magang yang panjang baru titik awal. MagangRadar membantu mengubah CV dan daftar itu menjadi pilihan yang lebih relevan."
     },
     "contribution": {
       "en": "Designed the CV analysis workflow, deterministic prefiltering, recommendation scoring, privacy controls, and static-plus-serverless deployment architecture.",
       "id": "Merancang workflow analisis CV, deterministic prefiltering, scoring rekomendasi, kontrol privasi, dan arsitektur static-plus-serverless."
     },
     "cardCta": {
-      "en": "See how matching works",
-      "id": "Lihat cara matching bekerja"
+      "en": "Read the story",
+      "id": "Baca ceritanya"
     },
     "liveUrl": "https://magangradar.netlify.app/",
     "liveLabel": {
@@ -141,12 +172,27 @@
     },
     "tags": [
       "Next.js",
-      "Netlify Functions",
       "Gemini",
-      "Static Data",
-      "Privacy",
+      "Netlify",
       "Ranking"
-    ]
+    ],
+    "outcome": {
+      "en": "A public CV-aware recommendation workflow over a snapshot of 21,985 indexed internship listings.",
+      "id": "Alur rekomendasi berbasis CV pada produk publik dengan snapshot 21.985 lowongan magang terindeks."
+    },
+    "kicker": {
+      "en": "Less searching. A more useful shortlist.",
+      "id": "Lebih sedikit mencari. Pilihan lebih relevan."
+    },
+    "coverAlt": {
+      "en": "A CV, a scattered pile of opportunity cards, and a small selected shortlist.",
+      "id": "CV, tumpukan kartu lowongan, dan beberapa pilihan yang sudah dipilih."
+    },
+    "coverCaption": {
+      "en": "From a pile of opportunities to a shortlist informed by a candidate’s CV.",
+      "id": "Dari tumpukan peluang menjadi pilihan yang mempertimbangkan CV kandidat."
+    },
+    "updated": "2026-12-10"
   },
   {
     "slug": "fingerprint-attendance",
@@ -161,7 +207,10 @@
       "en": "Embedded Software Engineer",
       "id": "Embedded Software Engineer"
     },
-    "organization": "R&D installation at STEKOM Semarang and Universitas Negeri Semarang",
+    "organization": {
+      "en": "R&D installation at STEKOM Semarang and Universitas Negeri Semarang",
+      "id": "Instalasi R&D di STEKOM Semarang dan Universitas Negeri Semarang"
+    },
     "progression": "prototype",
     "progressionLabel": {
       "en": "Installed R&D Prototype",
@@ -174,26 +223,44 @@
     "featured": false,
     "cover": "/assets/images/projects/fingerprint-attendance/cover.svg",
     "summary": {
-      "en": "A standalone local-first ESP32 attendance controller combining fingerprint authentication, local administration, relay control, offline records, and a prototype embedded display.",
-      "id": "Controller presensi standalone local-first berbasis ESP32 yang menggabungkan autentikasi fingerprint, administrasi lokal, relay control, penyimpanan offline, dan prototipe embedded display."
+      "en": "Attendance should still work when the internet does not. This small controller keeps the essential workflow close to the door.",
+      "id": "Presensi perlu tetap berjalan saat internet tidak tersedia. Controller kecil ini menjalankan alur utamanya secara lokal."
     },
     "contribution": {
       "en": "Designed the firmware architecture, credential and presence workflows, local web administration, real-time state updates, licensing, and prototype LVGL interface.",
       "id": "Merancang arsitektur firmware, workflow credential dan presensi, administrasi web lokal, update state real-time, licensing, dan prototipe antarmuka LVGL."
     },
     "cardCta": {
-      "en": "Explore the device workflow",
-      "id": "Jelajahi workflow perangkat"
+      "en": "Read the story",
+      "id": "Baca ceritanya"
     },
     "tags": [
       "ESP32",
-      "PlatformIO",
-      "Fingerprint",
-      "NFC",
-      "WebSocket",
-      "LVGL",
+      "C++",
+      "FreeRTOS",
       "Local-first"
-    ]
+    ],
+    "outcome": {
+      "en": "An installed R&D prototype with local credential handling, records, relay control, and browser administration.",
+      "id": "Prototipe R&D terpasang dengan pengelolaan kredensial, catatan, kontrol relay, dan administrasi browser secara lokal."
+    },
+    "kicker": {
+      "en": "A smaller device, closer to the problem",
+      "id": "Perangkat lebih kecil, dekat dengan masalahnya"
+    },
+    "coverAlt": {
+      "en": "An opened attendance controller with a fingerprint sensor, a card, and a local relay connection.",
+      "id": "Controller presensi terbuka dengan sensor sidik jari, kartu, dan koneksi relay lokal."
+    },
+    "coverCaption": {
+      "en": "Credentials, records, and device control on one local controller.",
+      "id": "Kredensial, catatan, dan kontrol perangkat pada satu controller lokal."
+    },
+    "updated": "2026-12-10",
+    "displayTitle": {
+      "en": "Fingerprint Attendance System",
+      "id": "Sistem Presensi Sidik Jari"
+    }
   },
   {
     "slug": "domaindesk",
@@ -208,7 +275,10 @@
       "en": "Software Engineer",
       "id": "Software Engineer"
     },
-    "organization": "Live product",
+    "organization": {
+      "en": "Independent product",
+      "id": "Produk mandiri"
+    },
     "progression": "public",
     "progressionLabel": {
       "en": "Live Product",
@@ -221,16 +291,16 @@
     "featured": false,
     "cover": "/assets/images/projects/domaindesk/cover.svg",
     "summary": {
-      "en": "A browser-based bulk domain checker that validates up to 100 names, normalizes RDAP results, supports cancellation and filtering, and exports a clean CSV.",
-      "id": "Bulk domain checker berbasis browser yang memvalidasi hingga 100 domain, menormalisasi hasil RDAP, mendukung pembatalan dan filter, serta mengekspor CSV."
+      "en": "Have a handful of website names in mind? Check a batch, review the results, and take the list with you.",
+      "id": "Punya beberapa pilihan nama website? Periksa sekaligus, lihat hasilnya, lalu simpan daftarnya."
     },
     "contribution": {
       "en": "Implemented input normalization, concurrency, timeout and retry behavior, cancellation, status mapping, filtering, and CSV export without accounts, API keys, or a persistent backend.",
       "id": "Mengimplementasikan normalisasi input, concurrency, timeout dan retry, cancellation, status mapping, filtering, dan ekspor CSV tanpa akun, API key, atau backend persisten."
     },
     "cardCta": {
-      "en": "See the bulk-checking workflow",
-      "id": "Lihat workflow bulk checking"
+      "en": "Read the story",
+      "id": "Baca ceritanya"
     },
     "liveUrl": "https://domaindesk.netlify.app/",
     "liveLabel": {
@@ -239,12 +309,27 @@
     },
     "tags": [
       "React",
-      "TypeScript",
+      "Vite",
       "RDAP",
-      "Concurrency",
-      "CSV",
-      "Netlify"
-    ]
+      "Concurrency"
+    ],
+    "outcome": {
+      "en": "Up to 100 domains per batch, with concurrent checks, cancellation, filters, and CSV export.",
+      "id": "Hingga 100 domain per batch, dengan pemeriksaan paralel, pembatalan, filter, dan ekspor CSV."
+    },
+    "kicker": {
+      "en": "A small tool for a repetitive task",
+      "id": "Alat kecil untuk pekerjaan berulang"
+    },
+    "coverAlt": {
+      "en": "A magnifying glass over a handwritten list, with available and unavailable result markers.",
+      "id": "Kaca pembesar di atas daftar, dengan penanda hasil tersedia dan tidak tersedia."
+    },
+    "coverCaption": {
+      "en": "Check names together, then keep the results you need.",
+      "id": "Periksa beberapa nama sekaligus, lalu simpan hasil yang diperlukan."
+    },
+    "updated": "2026-12-10"
   },
   {
     "slug": "eventalpha",
@@ -259,7 +344,10 @@
       "en": "Software & AI Systems Engineer",
       "id": "Software & AI Systems Engineer"
     },
-    "organization": "Independent R&D product",
+    "organization": {
+      "en": "Independent R&D product",
+      "id": "Produk R&D mandiri"
+    },
     "progression": "development",
     "progressionLabel": {
       "en": "In Development",
@@ -271,33 +359,42 @@
       "infra"
     ],
     "featured": false,
-    "waitlist": true,
-    "waitlistLabel": {
-      "en": "Waitlist opening soon",
-      "id": "Waitlist segera dibuka"
-    },
     "cover": "/assets/images/projects/eventalpha/cover.svg",
     "summary": {
-      "en": "An Indonesian stock recommendation R&D product exploring a disciplined three-part screening workflow across market behavior, company/evidence context, and statistical investability signals without becoming a trading execution app.",
-      "id": "Produk R&D rekomendasi saham Indonesia yang mengeksplorasi workflow screening tiga bagian: perilaku pasar, konteks perusahaan/evidence, dan sinyal statistik kelayakan investasi, tanpa berubah menjadi aplikasi eksekusi trading."
+      "en": "A market signal is more useful when you can inspect what supports it. EventAlpha explores how to organize that evidence.",
+      "id": "Sinyal pasar lebih berguna ketika dasar pendukungnya bisa diperiksa. EventAlpha mengeksplorasi cara menata bukti tersebut."
     },
     "contribution": {
       "en": "Designed the modular data and service architecture, experiment workflow, evidence lifecycle, container deployment, and the current scope reduction toward explainable recommendations built from available data.",
       "id": "Merancang arsitektur data dan service modular, workflow eksperimen, lifecycle evidence, container deployment, serta penyempitan scope menuju rekomendasi yang explainable dari data yang benar-benar tersedia."
     },
     "cardCta": {
-      "en": "Explore the research workflow",
-      "id": "Jelajahi workflow riset"
+      "en": "Read the story",
+      "id": "Baca ceritanya"
     },
     "tags": [
-      "React",
-      "Express",
-      "FastAPI",
+      "Python",
       "PostgreSQL",
-      "Podman",
-      "Evidence Pipelines",
-      "Experimentation"
-    ]
+      "Data pipelines",
+      "R&D"
+    ],
+    "outcome": {
+      "en": "An R&D workflow for data, screening, and inspectable supporting evidence; the product remains in development.",
+      "id": "Alur R&D untuk data, screening, dan bukti pendukung yang bisa diperiksa; produk masih dikembangkan."
+    },
+    "kicker": {
+      "en": "Following the evidence behind a signal",
+      "id": "Menelusuri bukti di balik sinyal"
+    },
+    "coverAlt": {
+      "en": "A research desk with data sheets, an evidence notebook, and a magnifying glass.",
+      "id": "Meja riset dengan lembar data, buku catatan bukti, dan kaca pembesar."
+    },
+    "coverCaption": {
+      "en": "Collect, inspect, and connect the evidence behind a screening result.",
+      "id": "Kumpulkan, periksa, dan hubungkan bukti di balik hasil screening."
+    },
+    "updated": "2026-12-10"
   },
   {
     "slug": "adaptive-cruise-control",
@@ -310,9 +407,12 @@
     },
     "role": {
       "en": "Researcher & Software Contributor",
-      "id": "Researcher & Software Contributor"
+      "id": "Peneliti & Kontributor Software"
     },
-    "organization": "Universitas Negeri Semarang research",
+    "organization": {
+      "en": "Research at Universitas Negeri Semarang",
+      "id": "Riset di Universitas Negeri Semarang"
+    },
     "progression": "research",
     "progressionLabel": {
       "en": "Active Research",
@@ -325,26 +425,45 @@
     "featured": true,
     "cover": "/assets/images/projects/acc/cover.svg",
     "summary": {
-      "en": "A safety-oriented adaptive cruise control study comparing a canonical baseline with modern Differential Evolution variants under repeated optimization, response, robustness, and safety evaluation.",
-      "id": "Studi adaptive cruise control berorientasi safety yang membandingkan baseline canonical dengan varian Differential Evolution modern melalui repeated optimization, evaluasi response, robustness, dan safety."
+      "en": "How should a simulated car adjust its speed to keep a sensible distance? I build experiments to compare the answers.",
+      "id": "Bagaimana mobil simulasi menyesuaikan kecepatan untuk menjaga jarak? Saya membangun eksperimen untuk membandingkan jawabannya."
     },
     "contribution": {
       "en": "Own the simulation and optimization software, experimental pipeline, statistical auditing, robustness scenarios, visualization, and manuscript engineering analysis.",
       "id": "Menangani software simulasi dan optimasi, experimental pipeline, statistical auditing, robustness scenario, visualisasi, dan analisis engineering pada manuskrip."
     },
     "cardCta": {
-      "en": "Explore the current experiment design",
-      "id": "Jelajahi desain eksperimen saat ini"
+      "en": "Read the story",
+      "id": "Baca ceritanya"
     },
     "tags": [
       "Python",
-      "Control Systems",
-      "Differential Evolution",
-      "PID",
-      "Statistics",
-      "Robustness"
+      "Simulation",
+      "Optimization",
+      "Statistical analysis"
     ],
-    "homeOrder": 3
+    "homeOrder": 3,
+    "outcome": {
+      "en": "A repeatable simulation pipeline comparing six algorithms, with control, safety, robustness, and statistical evaluation.",
+      "id": "Pipeline simulasi yang dapat diulang untuk membandingkan enam algoritme, dengan evaluasi kendali, keselamatan, robustness, dan statistik."
+    },
+    "kicker": {
+      "en": "A closer look at keeping a safe distance",
+      "id": "Mempelajari cara menjaga jarak aman"
+    },
+    "coverAlt": {
+      "en": "Two cars in a simulation, a following-distance bracket, and an illustrative response trace.",
+      "id": "Dua mobil dalam simulasi, penanda jarak antar-kendaraan, dan ilustrasi respons kendali."
+    },
+    "coverCaption": {
+      "en": "A conceptual sketch of following-distance control. The drawn trace is illustrative, not experimental data.",
+      "id": "Sketsa konsep kendali jarak antar-kendaraan. Kurva pada gambar adalah ilustrasi, bukan data eksperimen."
+    },
+    "updated": "2026-12-10",
+    "displayTitle": {
+      "en": "Safety-Oriented Adaptive Cruise Control Optimization",
+      "id": "Optimasi Adaptive Cruise Control Berorientasi Keselamatan"
+    }
   },
   {
     "slug": "dqn-collision-avoidance",
@@ -359,7 +478,10 @@
       "en": "Research Collaboration",
       "id": "Kolaborasi Riset"
     },
-    "organization": "Collaborative research manuscript",
+    "organization": {
+      "en": "Collaborative research",
+      "id": "Kolaborasi riset"
+    },
     "progression": "research",
     "progressionLabel": {
       "en": "Draft Research",
@@ -372,25 +494,43 @@
     "featured": false,
     "cover": "/assets/images/projects/dqn/cover.svg",
     "summary": {
-      "en": "A comparative collision-avoidance study using DQN, DDQN, and D3QN, presented here as a research collaboration rather than a solo implementation claim.",
-      "id": "Studi komparatif collision avoidance menggunakan DQN, DDQN, dan D3QN, ditampilkan sebagai kolaborasi riset, bukan klaim implementasi tunggal."
+      "en": "A simulated agent learns to navigate around obstacles. My contribution focused on testing the program and making the research easier to explain and reproduce.",
+      "id": "Agen simulasi belajar bergerak melewati rintangan. Kontribusi saya berfokus pada pengujian program serta membantu riset dijelaskan dan direproduksi."
     },
     "contribution": {
       "en": "Performed program testing, supported reproducibility preparation, and contributed to technical manuscript writing and copy editing.",
       "id": "Melakukan pengujian program, mendukung persiapan reproducibility, serta berkontribusi pada penulisan teknis dan copy editing manuskrip."
     },
     "cardCta": {
-      "en": "See my collaboration scope",
-      "id": "Lihat ruang lingkup kontribusi"
+      "en": "Read the story",
+      "id": "Baca ceritanya"
     },
     "tags": [
-      "DQN",
-      "DDQN",
-      "D3QN",
+      "Reinforcement learning",
       "Testing",
-      "Reproducibility",
-      "Technical Writing"
-    ]
+      "Reproducibility"
+    ],
+    "outcome": {
+      "en": "Testing, reproducibility preparation, and technical manuscript contributions in a research collaboration.",
+      "id": "Pengujian, persiapan reproduksibilitas, dan kontribusi manuskrip teknis dalam kolaborasi riset."
+    },
+    "kicker": {
+      "en": "Learning a path around obstacles",
+      "id": "Belajar mencari jalan melewati rintangan"
+    },
+    "coverAlt": {
+      "en": "A small simulated vehicle following a winding path around three obstacles.",
+      "id": "Kendaraan simulasi kecil mengikuti jalur berkelok melewati tiga rintangan."
+    },
+    "coverCaption": {
+      "en": "An illustrative navigation task. My role was testing and research support.",
+      "id": "Ilustrasi tugas navigasi. Peran saya pada pengujian dan dukungan riset."
+    },
+    "updated": "2026-12-10",
+    "displayTitle": {
+      "en": "Deep Reinforcement Learning Collision Avoidance",
+      "id": "Penghindaran Tabrakan dengan Deep Reinforcement Learning"
+    }
   },
   {
     "slug": "tilapia-water-quality",
@@ -398,18 +538,21 @@
     "mark": "WQ",
     "year": "2026",
     "period": {
-      "en": "Submitted",
-      "id": "Submitted"
+      "en": "2026",
+      "id": "2026"
     },
     "role": {
       "en": "Research Collaboration",
       "id": "Kolaborasi Riset"
     },
-    "organization": "Collaborative research manuscript",
+    "organization": {
+      "en": "Collaborative research manuscript",
+      "id": "Manuskrip riset kolaboratif"
+    },
     "progression": "research",
     "progressionLabel": {
-      "en": "Submitted Research",
-      "id": "Riset Submitted"
+      "en": "Research collaboration",
+      "id": "Kolaborasi riset"
     },
     "categories": [
       "embedded",
@@ -419,23 +562,42 @@
     "featured": false,
     "cover": "/assets/images/projects/tilapia/cover.svg",
     "summary": {
-      "en": "A smart aquaculture study combining sensor monitoring and fuzzy logic for interpreting water-quality conditions in tilapia cultivation.",
-      "id": "Studi smart aquaculture yang menggabungkan monitoring sensor dan fuzzy logic untuk menginterpretasikan kondisi kualitas air budidaya tilapia."
+      "en": "Water sensors produce readings. A research study needs to explain what those readings can—and cannot—tell us.",
+      "id": "Sensor air menghasilkan pembacaan. Sebuah studi perlu menjelaskan apa yang bisa—dan belum bisa—disimpulkan dari pembacaan itu."
     },
     "contribution": {
       "en": "Contributed paper framing, research-design review, reference validation, manuscript conversion and editing, and project administration.",
       "id": "Berkontribusi pada framing paper, review desain riset, validasi referensi, konversi dan editing manuskrip, serta administrasi proyek."
     },
     "cardCta": {
-      "en": "See my collaboration scope",
-      "id": "Lihat ruang lingkup kontribusi"
+      "en": "Read the story",
+      "id": "Baca ceritanya"
     },
     "tags": [
-      "IoT",
-      "Water Quality",
-      "Fuzzy Logic",
-      "Research Design",
-      "Technical Editing"
-    ]
+      "Sensors",
+      "Fuzzy logic",
+      "Research review"
+    ],
+    "outcome": {
+      "en": "Research framing, design review, reference validation, and manuscript preparation; implementation led by a collaborator.",
+      "id": "Framing riset, review desain, validasi referensi, dan persiapan manuskrip; implementasi dipimpin kolaborator."
+    },
+    "kicker": {
+      "en": "Making a sensor study understandable",
+      "id": "Membuat studi sensor lebih mudah dipahami"
+    },
+    "coverAlt": {
+      "en": "A water vessel with sensor probes next to a notebook of observations.",
+      "id": "Wadah air dengan probe sensor di samping buku catatan pengamatan."
+    },
+    "coverCaption": {
+      "en": "A conceptual water-measurement setup, not evidence of animal trials.",
+      "id": "Konsep pengukuran air, bukan bukti pengujian pada hewan."
+    },
+    "updated": "2026-12-10",
+    "displayTitle": {
+      "en": "Smart Tilapia Water Quality System",
+      "id": "Sistem Pemantauan Kualitas Air Tilapia"
+    }
   }
 ]

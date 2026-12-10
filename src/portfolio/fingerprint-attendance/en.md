@@ -1,3 +1,7 @@
+## Keep the essential work local
+
+A person should not have to wait for an internet connection just to record attendance. This controller handles credentials, records, and device actions locally. The goal is a smaller installation with fewer outside dependencies, while field validation and the display interface remain ongoing R&D work.
+
 ## The operational constraint
 
 Not every attendance deployment can assume a reliable cloud connection or a continuously running backend. This prototype explores a smaller operational unit: one ESP32 controller that can authenticate people, store records, manage credentials, control a relay, and expose administration locally.
@@ -26,6 +30,10 @@ My work centered on the standalone firmware and local operational flow:
 ## Why local-first
 
 Local-first operation keeps the core attendance workflow available when internet access is unavailable. It also reduces the number of external services required for a small installation. The trade-off is that synchronization, backup, device fleet management, and remote observability require additional design before this can become a larger production product.
+
+## A smaller hardware budget
+
+The design work also explored moving from a Raspberry Pi-based biometric prototype to an ESP32-based attendance and room-automation device. The documented estimate changed from IDR 5.06 million to IDR 583,500 per unit. These are estimated hardware figures, not measured production savings or a complete operating-cost comparison.
 
 ## Current status
 

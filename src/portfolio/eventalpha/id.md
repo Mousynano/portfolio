@@ -1,3 +1,7 @@
+## Apa dasar sebuah sinyal pasar?
+
+Hasil screening lebih mudah diperiksa ketika data dan konteks pendukungnya tetap terhubung. EventAlpha adalah proyek R&D yang mengeksplorasi alur tersebut. Cerita ini membahas arsitektur software dan eksperimen yang sudah dikerjakan; bukan hasil investasi yang terbukti.
+
 ## Pertanyaan produk
 
 EventAlpha adalah produk R&D untuk **rekomendasi saham Indonesia**, bukan aplikasi broker atau eksekusi trading. Pertanyaan produk saat ini lebih sempit daripada ide platform awal: apakah beberapa evidence stream yang mudah dipahami dapat membantu pengguna menentukan saham mana yang layak diperiksa lebih lanjut tanpa mengubah hasilnya menjadi tombol buy yang seolah-olah ajaib?

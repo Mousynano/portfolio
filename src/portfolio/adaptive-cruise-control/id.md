@@ -1,3 +1,7 @@
+## Pertanyaannya dalam bahasa sederhana
+
+Bayangkan sebuah mobil mengikuti mobil lain. Saat mobil di depan mengubah kecepatan, bagaimana mobil di belakang perlu merespons? Riset ini menggunakan simulasi untuk membandingkan cara menyetel respons tersebut, sambil memeriksa performa kendali dan perilaku terkait keselamatan. Ini eksperimen software, bukan kendaraan yang diuji di jalan umum.
+
 ## Pertanyaan riset
 
 Adaptive cruise control harus mengatur perilaku following tanpa mereduksi masalah menjadi satu angka objective “terbaik”. Studi saat ini menguji bagaimana baseline canonical Differential Evolution dan beberapa varian DE modern bekerja saat melakukan tuning controller PID melalui repeated optimization, evaluasi dynamic response, robustness, dan safety.

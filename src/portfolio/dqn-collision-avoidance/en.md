@@ -1,3 +1,7 @@
+## Learning to go around the obstacle
+
+In a simulated environment, an agent tries actions and learns from their outcomes. This collaboration compares approaches to obstacle avoidance. My part was program testing, reproducibility preparation, and technical writing, while the primary algorithm implementation belonged to the wider research team.
+
 ## Collaboration scope
 
 This draft research compares DQN, DDQN, and D3QN approaches for collision avoidance. I present it as a research collaboration because the optimization framework and main software implementation were developed by another contributor.

@@ -1,3 +1,7 @@
+## Satu tugas kecil yang berulang
+
+Memilih nama website sering berarti memeriksa kandidat satu per satu. DomainDesk menyatukan pekerjaan itu: masukkan beberapa nama, periksa hasilnya, lalu ekspor baris yang diperlukan. Alat ini memeriksa informasi ketersediaan; tidak mendaftarkan atau memesan domain.
+
 ## Masalah yang repetitif
 
 Mengecek satu domain adalah pekerjaan sederhana. Mengecek puluhan ide produk, campaign, atau brand satu per satu memakan waktu dan menghasilkan catatan yang berantakan. DomainDesk mengubah proses tersebut menjadi satu bulk workflow tanpa login, API key, database, atau backend aplikasi yang harus terus aktif.

@@ -6,168 +6,238 @@ const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const src = path.join(root, 'src');
 const dist = path.join(root, 'dist');
 const locales = ['en', 'id'];
-
 const esc = (v = '') => String(v).replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;').replaceAll('"', '&quot;').replaceAll("'", '&#039;');
-const pick = (value, locale) => typeof value === 'object' && value !== null && !Array.isArray(value) ? (value[locale] ?? value.en ?? '') : (value ?? '');
+const pick = (v, locale) => v && typeof v === 'object' && !Array.isArray(v) ? (v[locale] ?? v.en ?? '') : (v ?? '');
+const projectTitle = (project, locale) => pick(project.displayTitle, locale) || project.title;
+const choose = (locale, en, id) => locale === 'en' ? en : id;
 const template = (source, vars) => source.replace(/{{([a-zA-Z0-9]+)}}/g, (_, key) => vars[key] ?? '');
 
 const labels = {
   en: {
-    home: 'Home', work: 'Work', resume: 'Resume', language: 'Language', skip: 'Skip to content',
-    viewWork: 'View work', viewResume: 'View resume', featured: 'Featured work', featuredTitle: 'Systems shaped by real operational constraints.',
-    featuredCopy: 'Deployment tooling, production backend work, and active engineering research with clear contribution boundaries.',
-    moreWork: 'More work', moreTitle: 'More products, prototypes, and experiments still moving forward.', proof: 'Evidence, not decorative percentages.',
-    capabilities: 'Capabilities', credentials: 'Selected credentials', viewAllCredentials: 'View credentials on the resume page',
-    principles: 'How I work', connectTitle: 'Building something that needs to survive outside localhost?', connectCopy: 'I am open to early-career FDE, Solutions Architecture, Backend, and DevOps roles where systems have to work across real environments.', connect: 'Connect on LinkedIn',
-    workEyebrow: 'Work', workTitle: 'Systems built for real use.', workCopy: 'Deployment systems, production platforms, public products, embedded prototypes, and applied research.',
-    filterProgress: 'Filter by progression', filterCapability: 'Browse by capability', all: 'All',
-    researchEyebrow: 'Research & engineering studies', researchTitle: 'Research with contribution boundaries made explicit.',
-    researchCopy: 'Primary research ownership and collaboration work are separated instead of being blended into one heroic paragraph.',
-    contribution: 'My contribution', live: 'Open live product', articleBack: 'Back to all work', currentStatus: 'Current status', period: 'Period', role: 'Role', context: 'Context',
-    nextStep: 'Next step', articleCtaTitle: 'The repository may be private. The engineering story is not.', articleCtaCopy: 'For role fit and a compact experience summary, continue to the resume or connect on LinkedIn.',
-    resumeEyebrow: 'Software Engineer · Backend · Infrastructure · Field Engineering', resumeTitle: 'Wondering if we are a great match? Start with the useful evidence.',
-    resumeCopy: 'A concise view of current infrastructure work, prior production backend experience, selected systems projects, research, and technical range.', downloadResume: 'Download resume', profileSnapshot: 'Profile snapshot',
-    experience: 'Experience', projectExperience: 'Selected project experience', toolkit: 'Technical toolkit', education: 'Education', selectedCredentials: 'Credentials',
-    resumeCtaTitle: 'If the work and the role line up, let us talk.', resumeCtaCopy: 'The fastest route is LinkedIn. The phone number stays in the CV, where it belongs.',
-    openLinkedIn: 'Get in touch on LinkedIn', noResults: 'No projects match both filters. Human categorization has defeated itself again.'
+    home: 'Home', work: 'Work', resume: 'Resume', skip: 'Skip to content', nav: 'Main navigation',
+    viewWork: 'Explore my work', download: 'Download CV (English)', read: 'Read the story',
+    featured: 'A few things I’ve worked on', featuredTitle: 'Small details. Real-world problems.',
+    featuredCopy: 'Software delivery, everyday access, and a question about keeping a safe distance. Each project starts with a different problem.',
+    outcome: 'What came out of it', contribution: 'My contribution', experience: 'Along the way',
+    experienceTitle: 'Working with people. Building useful things.', more: 'More from the workbench', moreTitle: 'A few other things worth opening.',
+    all: 'All work', systems: 'Backend & infrastructure', products: 'Products', embedded: 'Embedded', research: 'Research',
+    workTitle: 'Different problems. Plenty of curiosity.', workCopy: 'A collection of systems, useful little tools, and research. Pick something that interests you.',
+    filter: 'Browse by interest', count: 'projects shown', empty: 'No projects in this category yet.',
+    productsTitle: 'Things built to be used.', productsCopy: 'From internal tools to public products and small devices.',
+    researchTitle: 'Questions worth exploring.', researchCopy: 'Simulation, experimentation, and research collaborations. Each story explains my part in the work.',
+    how: 'How I approach the work', howTitle: 'Understand it. Build it. Check it.',
+    contactTitle: 'Have something interesting in mind?', contactCopy: 'I’m looking for early-career software and platform engineering opportunities. Happy to talk about a role, a project, or a useful engineering problem.',
+    email: 'Say hello', linkedin: 'Find me on LinkedIn', role: 'My role', period: 'When', context: 'Where', status: 'Status',
+    back: 'All projects', contents: 'In this story', resumeTitle: 'A little more about me.',
+    resumeCopy: 'Software engineering, hands-on infrastructure, and the habit of following a problem across the boundaries between them.',
+    experienceLabel: 'Experience', tools: 'Tools I work with', education: 'Education', credentials: 'Courses & credentials',
+    educationCopy: 'Bachelor of Engineering in Computer Engineering', degreeDetail: 'Graduated March 2026 · GPA 3.72 / 4.00 · Cum Laude',
+    educationNote: 'Thesis: optimization and safety-oriented evaluation of adaptive cruise control.',
+    proof: 'A few concrete details', updated: 'Content reviewed December 2026',
+    footer: 'Made with curiosity, a little ink, and a lot of debugging.',
+    articleCta: 'Want to talk through the details?', articleContact: 'I’m happy to discuss the decisions, trade-offs, and lessons behind the work.'
   },
   id: {
-    home: 'Beranda', work: 'Proyek', resume: 'Resume', language: 'Bahasa', skip: 'Lewati ke konten',
-    viewWork: 'Lihat proyek', viewResume: 'Lihat resume', featured: 'Proyek unggulan', featuredTitle: 'Sistem yang dibentuk oleh constraint operasional nyata.',
-    featuredCopy: 'Deployment tooling, pengalaman backend production, dan riset engineering aktif dengan batas kontribusi yang jelas.',
-    moreWork: 'Proyek lainnya', moreTitle: 'Produk, prototipe, dan eksperimen lain yang terus dikembangkan.', proof: 'Bukti, bukan persentase skill dekoratif.',
-    capabilities: 'Kapabilitas', credentials: 'Kredensial terpilih', viewAllCredentials: 'Lihat kredensial pada halaman resume',
-    principles: 'Cara saya bekerja', connectTitle: 'Membangun sistem yang harus bertahan di luar localhost?', connectCopy: 'Saya terbuka untuk role early-career FDE, Solutions Architecture, Backend, dan DevOps yang menuntut sistem bekerja di environment nyata.', connect: 'Hubungi lewat LinkedIn',
-    workEyebrow: 'Proyek', workTitle: 'Sistem yang dibangun untuk benar-benar digunakan.', workCopy: 'Deployment system, platform production, produk publik, prototipe embedded, dan riset terapan.',
-    filterProgress: 'Filter berdasarkan progres', filterCapability: 'Filter berdasarkan kapabilitas', all: 'Semua',
-    researchEyebrow: 'Riset & studi rekayasa', researchTitle: 'Riset dengan batas kontribusi yang dijelaskan secara eksplisit.',
-    researchCopy: 'Ownership riset utama dan pekerjaan kolaborasi dipisahkan, bukan dicampur menjadi satu paragraf kepahlawanan.',
-    contribution: 'Kontribusi saya', live: 'Buka produk live', articleBack: 'Kembali ke semua proyek', currentStatus: 'Status saat ini', period: 'Periode', role: 'Role', context: 'Konteks',
-    nextStep: 'Langkah berikutnya', articleCtaTitle: 'Repository boleh private. Cerita engineering-nya tidak.', articleCtaCopy: 'Untuk melihat ringkasan pengalaman dan kecocokan role, lanjutkan ke resume atau hubungi lewat LinkedIn.',
-    resumeEyebrow: 'Software Engineer · Backend · Infrastruktur · Field Engineering', resumeTitle: 'Penasaran apakah kita cocok? Mulai dari bukti yang berguna.',
-    resumeCopy: 'Ringkasan pekerjaan infrastruktur saat ini, pengalaman backend production sebelumnya, sistem terpilih, riset, dan cakupan teknis.', downloadResume: 'Unduh resume', profileSnapshot: 'Ringkasan profil',
-    experience: 'Pengalaman', projectExperience: 'Pengalaman proyek terpilih', toolkit: 'Technical toolkit', education: 'Pendidikan', selectedCredentials: 'Kredensial',
-    resumeCtaTitle: 'Kalau pekerjaan dan role-nya cocok, mari terhubung.', resumeCtaCopy: 'Jalur tercepat adalah LinkedIn. Nomor telepon tetap berada di CV, tempat yang lebih waras.',
-    openLinkedIn: 'Hubungi lewat LinkedIn', noResults: 'Tidak ada proyek yang cocok dengan kedua filter. Kategorisasi manusia kembali mengalahkan dirinya sendiri.'
+    home: 'Beranda', work: 'Proyek', resume: 'Resume', skip: 'Lewati ke konten', nav: 'Navigasi utama',
+    viewWork: 'Jelajahi karya saya', download: 'Unduh CV (Inggris)', read: 'Baca ceritanya',
+    featured: 'Beberapa hal yang saya kerjakan', featuredTitle: 'Detail kecil. Masalah nyata.',
+    featuredCopy: 'Pengiriman software, akses sehari-hari, dan pertanyaan tentang menjaga jarak aman. Setiap proyek dimulai dari masalah yang berbeda.',
+    outcome: 'Hasilnya', contribution: 'Kontribusi saya', experience: 'Sepanjang perjalanan',
+    experienceTitle: 'Bekerja bersama. Membangun yang berguna.', more: 'Lainnya dari meja kerja', moreTitle: 'Beberapa karya lain untuk dijelajahi.',
+    all: 'Semua proyek', systems: 'Backend & infrastruktur', products: 'Produk', embedded: 'Embedded', research: 'Riset',
+    workTitle: 'Masalah beragam. Rasa ingin tahu yang sama.', workCopy: 'Kumpulan sistem, alat kecil yang berguna, dan riset. Pilih cerita yang menarik bagimu.',
+    filter: 'Jelajahi berdasarkan minat', count: 'proyek ditampilkan', empty: 'Belum ada proyek dalam kategori ini.',
+    productsTitle: 'Dibangun untuk digunakan.', productsCopy: 'Dari alat internal hingga produk publik dan perangkat kecil.',
+    researchTitle: 'Pertanyaan yang layak ditelusuri.', researchCopy: 'Simulasi, eksperimen, dan kolaborasi riset. Setiap cerita menjelaskan peran saya dalam pengerjaannya.',
+    how: 'Cara saya bekerja', howTitle: 'Pahami. Bangun. Periksa.',
+    contactTitle: 'Punya sesuatu yang menarik untuk dibangun?', contactCopy: 'Saya mencari peluang awal karier di software dan platform engineering. Senang berdiskusi tentang posisi, proyek, atau masalah engineering yang berguna.',
+    email: 'Mari menyapa', linkedin: 'Temui saya di LinkedIn', role: 'Peran saya', period: 'Periode', context: 'Konteks', status: 'Status',
+    back: 'Semua proyek', contents: 'Dalam cerita ini', resumeTitle: 'Sedikit lebih dekat.',
+    resumeCopy: 'Software engineering, pengalaman langsung dengan infrastruktur, dan kebiasaan menelusuri masalah hingga melewati batas keduanya.',
+    experienceLabel: 'Pengalaman', tools: 'Alat yang saya gunakan', education: 'Pendidikan', credentials: 'Pelatihan & kredensial',
+    educationCopy: 'Sarjana Teknik Komputer', degreeDetail: 'Lulus Maret 2026 · IPK 3,72 / 4,00 · Cum Laude',
+    educationNote: 'Skripsi: optimasi dan evaluasi adaptive cruise control yang berorientasi keselamatan.',
+    proof: 'Beberapa detail konkret', updated: 'Konten ditinjau Desember 2026',
+    footer: 'Dibuat dengan rasa ingin tahu, sedikit tinta, dan banyak debugging.',
+    articleCta: 'Ingin membahas detailnya?', articleContact: 'Saya senang mendiskusikan keputusan, trade-off, dan pelajaran di balik pengerjaannya.'
   }
 };
 
 function inlineMarkdown(text) {
-  let out = esc(text);
-  out = out.replace(/`([^`]+)`/g, '<code>$1</code>');
-  out = out.replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>');
-  out = out.replace(/\*([^*]+)\*/g, '<em>$1</em>');
-  out = out.replace(/\[([^\]]+)\]\(([^)\s]+)(?:\s+&quot;([^&]*)&quot;)?\)/g, (_m, label, url, title) => {
-    const external = /^https?:/.test(url) ? ' target="_blank" rel="noreferrer"' : '';
-    return `<a href="${esc(url)}"${title ? ` title="${esc(title)}"` : ''}${external}>${label}</a>`;
-  });
-  return out;
+  return esc(text).replace(/`([^`]+)`/g, '<code>$1</code>').replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>').replace(/\*([^*]+)\*/g, '<em>$1</em>')
+    .replace(/\[([^\]]+)\]\(([^)\s]+)\)/g, (_match, label, url) => {
+      if (!/^(https?:\/\/|mailto:|\/|#)/.test(url)) return label;
+      return `<a href="${url}"${/^https?:/.test(url) ? ' target="_blank" rel="noreferrer"' : ''}>${label}</a>`;
+    });
 }
 
 function markdown(raw) {
-  const lines = raw.replaceAll('\r\n', '\n').split('\n');
   const out = [];
-  let para = [], list = null;
-  const flush = () => { if (para.length) { out.push(`<p>${inlineMarkdown(para.join(' '))}</p>`); para = []; } };
-  const closeList = () => { if (list) { out.push(`</${list}>`); list = null; } };
-  for (const sourceLine of lines) {
+  let paragraph = [], list = null;
+  const flush = () => { if (paragraph.length) out.push(`<p>${inlineMarkdown(paragraph.join(' '))}</p>`); paragraph = []; };
+  const closeList = () => { if (list) out.push(`</${list}>`); list = null; };
+  for (const sourceLine of raw.replaceAll('\r\n', '\n').split('\n')) {
     const line = sourceLine.trimEnd();
     if (!line.trim()) { flush(); closeList(); continue; }
     const image = line.match(/^!\[([^\]]*)\]\(([^)\s]+)(?:\s+"([^"]*)")?\)$/);
-    if (image) { flush(); closeList(); out.push(`<figure class="article-figure"><img src="${esc(image[2])}" alt="${esc(image[1])}" loading="lazy" decoding="async">${image[3] ? `<figcaption>${inlineMarkdown(image[3])}</figcaption>` : ''}</figure>`); continue; }
     const heading = line.match(/^(#{2,3})\s+(.+)$/);
-    if (heading) { flush(); closeList(); const level = heading[1].length; const text = heading[2]; const id = text.toLowerCase().replace(/[^a-z0-9\s-]/g,'').trim().replace(/\s+/g,'-'); out.push(`<h${level} id="${esc(id)}">${inlineMarkdown(text)}</h${level}>`); continue; }
     const quote = line.match(/^>\s?(.*)$/);
-    if (quote) { flush(); closeList(); out.push(`<blockquote><p>${inlineMarkdown(quote[1])}</p></blockquote>`); continue; }
-    const ul = line.match(/^[-*]\s+(.+)$/); const ol = line.match(/^\d+\.\s+(.+)$/);
-    if (ul || ol) { flush(); const wanted = ul ? 'ul' : 'ol'; if (list !== wanted) { closeList(); list = wanted; out.push(`<${list}>`); } out.push(`<li>${inlineMarkdown((ul || ol)[1])}</li>`); continue; }
-    para.push(line.trim());
+    const item = line.match(/^([-*]|\d+\.)\s+(.+)$/);
+    if (image) {
+      flush(); closeList();
+      out.push(`<figure class="article-figure"><img src="${esc(image[2])}" alt="${esc(image[1])}" loading="lazy" decoding="async">${image[3] ? `<figcaption>${inlineMarkdown(image[3])}</figcaption>` : ''}</figure>`);
+    } else if (heading) {
+      flush(); closeList();
+      const level = heading[1].length;
+      const id = heading[2].toLowerCase().replace(/[^a-z0-9\s-]/g, '').trim().replace(/\s+/g, '-');
+      out.push(`<h${level} id="${esc(id)}">${inlineMarkdown(heading[2])}</h${level}>`);
+    } else if (quote) {
+      flush(); closeList(); out.push(`<blockquote><p>${inlineMarkdown(quote[1])}</p></blockquote>`);
+    } else if (item) {
+      flush(); const wanted = /^\d/.test(item[1]) ? 'ol' : 'ul';
+      if (list !== wanted) { closeList(); list = wanted; out.push(`<${wanted}>`); }
+      out.push(`<li>${inlineMarkdown(item[2])}</li>`);
+    } else paragraph.push(line.trim());
   }
   flush(); closeList(); return out.join('\n');
 }
 
-function icon(key) {
-  const common = 'viewBox="0 0 64 64" aria-hidden="true"';
-  if (key === 'backend' || key === 'api' || key === 'code') return `<svg ${common}><path d="M12 21 23 12m-11 9 11 9M52 21 41 12m11 9-11 9M25 48h14M32 33v22"/></svg>`;
-  if (key === 'infra' || key === 'container') return `<svg ${common}><rect x="10" y="14" width="44" height="36" rx="6"/><path d="M10 26h44M21 14v36M29 34h15M29 41h10"/></svg>`;
-  if (key === 'data' || key === 'brain') return `<svg ${common}><ellipse cx="32" cy="16" rx="18" ry="8"/><path d="M14 16v15c0 4 8 8 18 8s18-4 18-8V16M14 31v15c0 4 8 8 18 8s18-4 18-8V31"/></svg>`;
-  if (key === 'embedded' || key === 'chip') return `<svg ${common}><rect x="18" y="12" width="28" height="40" rx="5"/><path d="M25 22h14M25 30h14M27 42h10M18 22h-7M53 22h-7M18 40h-7M53 40h-7"/></svg>`;
-  return `<svg ${common}><circle cx="32" cy="32" r="20"/><path d="m22 33 7 7 14-17"/></svg>`;
+function star() {
+  return '<svg viewBox="0 0 50 50" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="M25 3q1 19 20 22-20 2-20 22Q24 28 4 25 23 22 25 3Z"/></svg>';
 }
 
 function header(site, locale, active, currentPath) {
-  const L = labels[locale];
-  const other = locale === 'en' ? 'id' : 'en';
-  const alternatePath = currentPath.replace(`/${locale}/`, `/${other}/`);
-  const nav = (key, label, href) => `<a href="/${locale}/${href}"${active === key ? ' class="active" aria-current="page"' : ''}>${label}</a>`;
-  return `<header class="site-header"><nav class="nav" aria-label="Primary navigation"><a class="brand" href="/${locale}/"><span class="brand-mark">&lt;/&gt;</span><span>${esc(site.shortName)}</span></a><div class="nav-links">${nav('home',L.home,'')}${nav('work',L.work,'work/')}${nav('resume',L.resume,'resume/')}<a class="language-switch" data-locale-choice="${other}" href="${esc(alternatePath)}" aria-label="${esc(L.language)}"><span class="language-current">${locale.toUpperCase()}</span><span aria-hidden="true">/</span><span>${other.toUpperCase()}</span></a></div></nav></header>`;
+  const L = labels[locale], other = locale === 'en' ? 'id' : 'en';
+  const nav = (key, text, suffix) => `<a href="/${locale}/${suffix}"${active === key ? ' aria-current="page"' : ''}>${text}</a>`;
+  return `<header class="site-header"><nav class="nav" aria-label="${L.nav}">
+    <a class="brand" href="/${locale}/" aria-label="${esc(site.name)} — ${L.home}">${star()}<span>Fauzi<span class="brand-stop">.</span></span></a>
+    <div class="nav-links">${nav('home', L.home, '')}${nav('work', L.work, 'work/')}${nav('resume', L.resume, 'resume/')}</div>
+    <a class="language-switch" role="switch" aria-checked="${locale === 'id'}" data-locale-choice="${other}" href="${esc(currentPath.replace(`/${locale}/`, `/${other}/`))}"
+      aria-label="${choose(locale, 'Language: English. Switch to Indonesian.', 'Bahasa: Indonesia. Ganti ke Inggris.')}" lang="${other}" hreflang="${other}">
+      <span class="language-option${locale === 'en' ? ' selected' : ''}">EN</span><span class="language-option${locale === 'id' ? ' selected' : ''}">ID</span>
+    </a></nav></header>`;
 }
 
 function footer(site, locale) {
-  return `<footer class="site-footer"><div><span>© ${new Date().getFullYear()} ${esc(site.name)}</span><span class="footer-note">${locale === 'en' ? 'Built as static, bilingual, and deliberately maintainable.' : 'Dibangun static, bilingual, dan sengaja mudah dirawat.'}</span></div><div class="footer-links"><a href="mailto:${esc(site.email)}">Email</a><a href="${esc(site.linkedin)}" target="_blank" rel="noreferrer">LinkedIn</a></div></footer>`;
+  const L = labels[locale];
+  return `<footer class="site-footer"><div><a class="footer-name" href="/${locale}/">${esc(site.shortName)}.</a><p>${L.footer}</p></div><div class="footer-links"><a href="mailto:${esc(site.email)}">Email</a><a href="${esc(site.linkedin)}" target="_blank" rel="noreferrer">LinkedIn</a><a href="${esc(site.github)}" target="_blank" rel="noreferrer">GitHub</a><small>© ${new Date().getFullYear()} · ${L.updated}</small></div></footer>`;
 }
 
-function localizedProject(p, locale) {
-  return {...p, roleText: pick(p.role,locale), periodText: pick(p.period,locale), progressionText: pick(p.progressionLabel,locale), summaryText: pick(p.summary,locale), contributionText: pick(p.contribution,locale), cardCtaText: pick(p.cardCta,locale), liveLabelText: pick(p.liveLabel,locale), waitlistLabelText: pick(p.waitlistLabel,locale)};
+function tags(project, locale) {
+  return `<ul class="tags" aria-label="${choose(locale, 'Technologies', 'Teknologi')}">${project.tags.slice(0, 4).map(tag => `<li>${esc(locale === 'id' ? ({'Deployment systems':'Sistem deployment','Simulation':'Simulasi','Optimization':'Optimasi','Statistical analysis':'Analisis statistik','Ranking':'Pemeringkatan','Concurrency':'Konkurensi','Local-first':'Beroperasi lokal','Data pipelines':'Pipeline data','Testing':'Pengujian','Reproducibility':'Reproduksibilitas','Sensors':'Sensor','Fuzzy logic':'Logika fuzzy','Research review':'Review riset'}[tag] || tag) : tag)}</li>`).join('')}</ul>`;
 }
 
-function statusClass(p) { return `status-${p.progression}${p.waitlist ? ' has-waitlist' : ''}`; }
-function tags(p, count=6) { return `<div class="tags">${p.tags.slice(0,count).map(t=>`<span>${esc(t)}</span>`).join('')}</div>`; }
-function projectCard(p, locale, compact=false) {
-  const href = `/${locale}/work/${p.slug}/`;
-  const live = p.liveUrl ? `<a class="card-live" href="${esc(p.liveUrl)}" target="_blank" rel="noreferrer">${esc(p.liveLabelText)} <span>↗</span></a>` : '';
-  const wait = p.waitlist ? `<span class="waitlist-disabled" aria-disabled="true">${esc(p.waitlistLabelText)}</span>` : '';
-  return `<article class="project-card ${compact?'compact-card':''}" data-project-card data-progression="${esc(p.progression)}" data-categories="${esc(p.categories.join(' '))}" data-waitlist="${p.waitlist?'true':'false'}"><a class="project-visual" href="${href}" aria-label="${esc(p.cardCtaText)}"><img src="${esc(p.cover)}" alt="${esc(p.title)} project narrative illustration" loading="lazy" decoding="async"><span class="status-pill ${statusClass(p)}">${esc(p.progressionText)}</span>${wait}</a><div class="project-body"><div><h3><a href="${href}">${esc(p.title)}</a></h3><p>${esc(p.summaryText)}</p></div>${compact?'':`<div class="contribution-mini"><span>${labels[locale].contribution}</span><p>${esc(p.contributionText)}</p></div>`}${tags(p, compact?4:6)}<div class="card-actions"><a class="card-primary" href="${href}">${esc(p.cardCtaText)} <span>→</span></a>${live}</div></div></article>`;
+function projectImage(project, locale, eager = false) {
+  return `<img src="${esc(project.cover)}" alt="${esc(pick(project.coverAlt, locale))}" width="800" height="520" ${eager ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async">`;
 }
 
-function capabilityCards(site, locale) { return site.capabilities.map(c=>`<article class="capability-card"><span class="line-icon">${icon(c.key)}</span><h3>${esc(pick(c.title,locale))}</h3><p>${esc(pick(c.description,locale))}</p></article>`).join(''); }
-function proofStrip(site, locale) { return `<section class="proof-strip" aria-label="${esc(labels[locale].proof)}">${site.proof.map(x=>`<article><strong>${esc(x.value)}</strong><span>${esc(x[locale])}</span></article>`).join('')}</section>`; }
+function projectCard(project, locale) {
+  const L = labels[locale], href = `/${locale}/work/${project.slug}/`;
+  const interests = [...new Set([
+    ...(project.categories.includes('backend') || project.categories.includes('infra') ? ['systems'] : []),
+    ...(project.progression === 'public' || project.slug === 'eventalpha' ? ['products'] : []),
+    ...(project.categories.includes('embedded') ? ['embedded'] : []),
+    ...(project.progression === 'research' ? ['research'] : [])
+  ])];
+  return `<article class="project-card" data-project-card data-interests="${interests.join(' ')}"><a class="project-visual" href="${href}" aria-label="${esc(projectTitle(project, locale))} — ${L.read}">${projectImage(project, locale)}</a><div class="project-body"><span class="status-label status-${esc(project.progression)}">${esc(pick(project.progressionLabel, locale))}</span><h3><a href="${href}">${esc(projectTitle(project, locale))}</a></h3><p>${esc(pick(project.summary, locale))}</p>${tags(project, locale)}<a class="text-link" href="${href}">${L.read}</a></div></article>`;
+}
+
+function featuredProject(project, locale) {
+  const L = labels[locale], href = `/${locale}/work/${project.slug}/`;
+  return `<article class="featured-project project-${esc(project.slug)}"><a class="featured-visual" href="${href}" aria-label="${esc(projectTitle(project, locale))} — ${L.read}">${projectImage(project, locale)}</a><div class="featured-copy"><p class="hand-note">${esc(pick(project.kicker, locale))}</p><span class="status-label status-${esc(project.progression)}">${esc(pick(project.progressionLabel, locale))}</span><h3><a href="${href}">${esc(projectTitle(project, locale))}</a></h3><p>${esc(pick(project.summary, locale))}</p><p class="project-result"><strong>${L.outcome}</strong> ${esc(pick(project.outcome, locale))}</p>${tags(project, locale)}<a class="button secondary" href="${href}">${L.read}</a></div></article>`;
+}
+
+function experience(site, locale, expanded = false) {
+  const L = labels[locale];
+  return `<div class="experience-list">${site.experience.map(item => `<article class="experience-entry"><div class="experience-date">${esc(pick(item.period, locale))}</div><div><h3>${esc(pick(item.title, locale))}</h3><p class="company">${esc(item.company)}</p><p>${esc(pick(item.summary, locale))}</p>${expanded ? `<ul>${item.bullets.map(bullet => `<li>${esc(pick(bullet, locale))}</li>`).join('')}</ul>` : ''}<a class="text-link" href="/${locale}/work/${item.slug}/">${L.read}</a></div></article>`).join('')}</div>`;
+}
+
+function contact(site, locale, article = false) {
+  const L = labels[locale];
+  return `<section class="contact-section" id="contact"><div class="contact-doodle" aria-hidden="true">${star()}</div><p class="hand-note">${choose(locale, 'Let’s make something useful.', 'Mari membangun yang berguna.')}</p><h2>${article ? L.articleCta : L.contactTitle}</h2><p>${article ? L.articleContact : L.contactCopy}</p><div class="cta-row"><a class="button" href="mailto:${esc(site.email)}">${L.email}</a><a class="text-link" href="${esc(site.linkedin)}" target="_blank" rel="noreferrer">${L.linkedin}</a></div></section>`;
+}
 
 function home(site, projects, locale) {
-  const L=labels[locale], profile=site.profile, featured=projects.filter(p=>p.featured).sort((a,b)=>a.homeOrder-b.homeOrder).map(p=>localizedProject(p,locale));
-  const more=projects.filter(p=>['eventalpha','fingerprint-attendance','magangradar'].includes(p.slug)).map(p=>localizedProject(p,locale));
-  const credentialItems=site.credentials.slice(0,4).map(c=>`<a class="credential-card" href="${esc(c.url)}" target="_blank"><span class="credential-mark">✓</span><span><strong>${esc(c.title)}</strong><small>${esc(c.issuer)} · ${esc(c.year)}</small></span><span>↗</span></a>`).join('');
-  return `<div class="page-shell"><section class="hero"><div class="hero-copy"><p class="eyebrow">${esc(pick(profile.role,locale))}</p><h1>${esc(pick(profile.headline,locale))}</h1><p class="hero-lede">${esc(pick(profile.summary,locale))}</p><div class="cta-row"><a class="button" href="/${locale}/work/">${L.viewWork}<span>→</span></a><a class="button secondary" href="/${locale}/resume/">${L.viewResume}<span>↓</span></a></div><div class="availability-status"><span class="status-dot"></span><span>${esc(pick(profile.availability,locale))}</span></div></div><aside class="hero-project-map"><p class="panel-label">${locale==='en'?'What I build':'Yang saya bangun'}</p><div class="hero-map-grid"><div><span class="line-icon">${icon('infra')}</span><strong>${locale==='en'?'Deployment systems':'Deployment system'}</strong><small>Deployee</small></div><div><span class="line-icon">${icon('backend')}</span><strong>${locale==='en'?'Production backend':'Backend production'}</strong><small>FACETRO</small></div><div><span class="line-icon">${icon('data')}</span><strong>${locale==='en'?'Applied research & AI':'Riset terapan & AI'}</strong><small>ACC · EventAlpha</small></div><div><span class="line-icon">${icon('embedded')}</span><strong>${locale==='en'?'System integration':'Integrasi sistem'}</strong><small>Fingerprint · edge devices</small></div></div></aside></section>${proofStrip(site,locale)}<section class="section"><div class="section-header"><div><p class="eyebrow">${L.featured}</p><h2>${L.featuredTitle}</h2></div><p>${L.featuredCopy}</p></div><div class="project-grid featured-grid">${featured.map(p=>projectCard(p,locale)).join('')}</div></section><section class="section compact-section"><div class="section-header"><div><p class="eyebrow">${L.moreWork}</p><h2>${L.moreTitle}</h2></div><a class="text-link" href="/${locale}/work/">${L.viewWork}<span>→</span></a></div><div class="project-grid compact-grid">${more.map(p=>projectCard(p,locale,true)).join('')}</div></section><section class="section"><div class="section-header"><div><p class="eyebrow">${L.capabilities}</p><h2>${locale==='en'?'Broad enough to cross boundaries, focused enough to own the system.':'Cukup luas untuk lintas boundary, cukup fokus untuk memiliki sistemnya.'}</h2></div><p>${locale==='en'?'Backend and infrastructure are the center; integration, operations, and applied research extend the range.':'Backend dan infrastruktur adalah pusatnya; integrasi, operasi, dan riset terapan memperluas jangkauannya.'}</p></div><div class="capability-grid">${capabilityCards(site,locale)}</div></section><section class="principle-band"><div><p class="eyebrow">${L.principles}</p></div>${site.principles.map((p,i)=>`<article><span>0${i+1}</span><h3>${esc(pick(p.title,locale))}</h3><p>${esc(pick(p.description,locale))}</p></article>`).join('')}</section><section class="section credentials-preview"><div class="section-header"><div><p class="eyebrow">${L.credentials}</p><h2>${locale==='en'?'Useful signals, kept in proportion.':'Sinyal pendukung, tetap pada porsinya.'}</h2></div><a class="text-link" href="/${locale}/resume/#credentials">${L.viewAllCredentials}<span>→</span></a></div><div class="credential-grid">${credentialItems}</div></section>${closingCta(site,locale,L.connectTitle,L.connectCopy,L.connect)}</div>`;
+  const L = labels[locale], profile = site.profile;
+  const featured = projects.filter(p => p.featured).sort((a, b) => a.homeOrder - b.homeOrder);
+  const more = ['magangradar', 'fingerprint-attendance', 'domaindesk'].map(slug => projects.find(p => p.slug === slug));
+  return `<div class="page-shell"><section class="hero"><div class="hero-copy"><p class="intro-note hand-note">${choose(locale, 'Hello, I’m Fauzi.', 'Halo, saya Fauzi.')}</p><p class="eyebrow">${esc(pick(profile.role, locale))}</p><h1>${esc(pick(profile.headlineLead, locale))}<br><span class="marker">${esc(pick(profile.headlineMark, locale))}</span></h1><p class="hero-lede">${esc(pick(profile.summary, locale))}</p><div class="cta-row"><a class="button" href="/${locale}/work/">${L.viewWork}</a><a class="text-link" href="${esc(site.resume)}" target="_blank" rel="noreferrer">${L.download}</a></div><p class="availability">${esc(pick(profile.availability, locale))}</p></div><figure class="hero-figure"><img src="/assets/images/doodles/maker-at-work.png" width="1536" height="1024" fetchpriority="high" alt="${choose(locale, 'A hand-drawn maker connecting a laptop, small servers, and a controller on a workbench.', 'Ilustrasi pembuat yang menghubungkan laptop, server kecil, dan controller di meja kerja.')}"><figcaption class="hand-note">${choose(locale, 'A little code. A lot of figuring things out.', 'Sedikit kode. Banyak mencari jalan keluarnya.')}</figcaption></figure></section>
+    <section class="proof-strip" aria-label="${L.proof}">${site.proof.map(item => `<a href="/${locale}/work/${item.slug}/"><strong>${esc(locale === 'id' && item.idValue ? item.idValue : item.value)}</strong><span>${esc(item[locale])}</span></a>`).join('')}</section>
+    <section class="section" id="selected-work"><div class="section-header"><p class="eyebrow">${L.featured}</p><h2>${L.featuredTitle}</h2><p>${L.featuredCopy}</p></div><div class="featured-list">${featured.map(p => featuredProject(p, locale)).join('')}</div></section>
+    <section class="section experience-section"><div class="section-header"><p class="eyebrow">${L.experience}</p><h2>${L.experienceTitle}</h2></div>${experience(site, locale)}</section>
+    <section class="section"><div class="section-header section-header-link"><div><p class="eyebrow">${L.more}</p><h2>${L.moreTitle}</h2></div><a class="text-link" href="/${locale}/work/">${L.all}</a></div><div class="project-grid more-grid">${more.map(p => projectCard(p, locale)).join('')}</div></section>
+    <section class="section principles-section"><div class="section-header"><p class="eyebrow">${L.how}</p><h2>${L.howTitle}</h2></div><div class="principles">${site.principles.map(item => `<article><h3>${esc(pick(item.title, locale))}</h3><p>${esc(pick(item.description, locale))}</p></article>`).join('')}</div></section>${contact(site, locale)}</div>`;
 }
 
-function filterButton(label, type, value, active=false) { return `<button type="button" class="filter-button${active?' active':''}" data-filter-${type}="${esc(value)}" aria-pressed="${active?'true':'false'}">${esc(label)}</button>`; }
 function work(site, projects, locale) {
-  const L=labels[locale]; const eng=projects.filter(p=>p.progression!=='research').map(p=>localizedProject(p,locale)); const research=projects.filter(p=>p.progression==='research').map(p=>localizedProject(p,locale));
-  const progression=[['all',L.all],['production',locale==='en'?'Production':'Production'],['public',locale==='en'?'Public Product':'Produk Publik'],['prototype',locale==='en'?'Installed Prototype':'Prototipe Terpasang'],['development',locale==='en'?'In Development':'Dalam Pengembangan'],['waitlist',locale==='en'?'Open Waitlist':'Open Waitlist'],['research',locale==='en'?'Research':'Riset']];
-  const capability=[['all',L.all],['backend',locale==='en'?'Backend Systems':'Sistem Backend'],['infra',locale==='en'?'Infrastructure & DevOps':'Infrastruktur & DevOps'],['data','Data & Applied AI'],['embedded',locale==='en'?'Embedded Systems':'Sistem Embedded'],['research',locale==='en'?'Research':'Riset']];
-  return `<div class="page-shell"><section class="work-hero"><p class="eyebrow">${L.workEyebrow}</p><div><h1>${L.workTitle}</h1><p>${L.workCopy}</p></div></section><section class="filter-panel" data-filter-panel><div><span>${L.filterProgress}</span><div class="filter-buttons">${progression.map(([v,l],i)=>filterButton(l,'progression',v,i===0)).join('')}</div></div><div><span>${L.filterCapability}</span><div class="filter-buttons">${capability.map(([v,l],i)=>filterButton(l,'capability',v,i===0)).join('')}</div></div></section><p class="filter-empty" data-filter-empty hidden>${L.noResults}</p><section class="work-group" data-project-group><div class="work-group-head"><p class="eyebrow">${locale==='en'?'Products & systems':'Produk & sistem'}</p><h2>${locale==='en'?'From production deployments to focused public tools.':'Dari deployment production hingga public tools yang fokus.'}</h2></div><div class="project-grid work-grid">${eng.map(p=>projectCard(p,locale)).join('')}</div></section><section class="work-group research-group" data-project-group><div class="work-group-head"><p class="eyebrow">${L.researchEyebrow}</p><h2>${L.researchTitle}</h2><p>${L.researchCopy}</p></div><div class="project-grid research-grid">${research.map(p=>projectCard(p,locale)).join('')}</div></section>${closingCta(site,locale,locale==='en'?'The next useful system could be yours.':'Sistem berguna berikutnya bisa jadi milik timmu.',locale==='en'?'I am looking for early-career FDE, Solutions Architecture, Backend, and DevOps work with real operational constraints.':'Saya mencari role early-career FDE, Solutions Architecture, Backend, dan DevOps dengan constraint operasional nyata.',L.connect)}</div>`;
+  const L = labels[locale];
+  const filters = ['all', 'systems', 'products', 'embedded', 'research'];
+  return `<div class="page-shell"><section class="page-hero work-hero"><p class="hand-note">${choose(locale, 'Notes from the workbench', 'Catatan dari meja kerja')}</p><h1>${L.workTitle}</h1><p class="hero-lede">${L.workCopy}</p></section><section class="filter-panel" aria-label="${L.filter}" data-filter-panel><span class="filter-label">${L.filter}</span><div class="filter-buttons">${filters.map((key, index) => `<button type="button" data-filter="${key}" aria-pressed="${index === 0}">${L[key]}</button>`).join('')}</div></section><p class="filter-count" aria-live="polite" aria-atomic="true"><span data-filter-count>${projects.length}</span> ${L.count}</p><p data-filter-empty class="empty-state" hidden>${L.empty}</p><section class="work-group" data-project-group><div class="group-heading"><h2>${L.productsTitle}</h2><p>${L.productsCopy}</p></div><div class="project-grid work-grid">${projects.filter(p => p.progression !== 'research').map(p => projectCard(p, locale)).join('')}</div></section><section class="work-group" data-project-group><div class="group-heading"><h2>${L.researchTitle}</h2><p>${L.researchCopy}</p></div><div class="project-grid work-grid">${projects.filter(p => p.progression === 'research').map(p => projectCard(p, locale)).join('')}</div></section>${contact(site, locale)}</div>`;
 }
 
-function toolkitCards(site,locale) { return site.toolkit.map(t=>`<article class="toolkit-card"><span class="line-icon large">${icon(t.icon)}</span><div><h3>${esc(pick(t.title,locale))}</h3><p>${esc(t.items)}</p></div></article>`).join(''); }
-function credentials(site) { return site.credentials.map(c=>`<a class="credential-card" href="${esc(c.url)}" target="_blank"><span class="credential-mark">✓</span><span><strong>${esc(c.title)}</strong><small>${esc(c.issuer)} · ${esc(c.year)}</small></span><span>↗</span></a>`).join(''); }
 function resume(site, projects, locale) {
-  const L=labels[locale], prof=site.profile; const selected=['deployee','facetro','adaptive-cruise-control','eventalpha'].map(s=>localizedProject(projects.find(p=>p.slug===s),locale));
-  return `<div class="page-shell"><section class="resume-hero"><div><p class="eyebrow">${L.resumeEyebrow}</p><h1>${L.resumeTitle}</h1><p class="hero-lede">${L.resumeCopy}</p><div class="cta-row"><a class="button" href="${esc(site.resume)}" target="_blank">${L.downloadResume}<span>↓</span></a><a class="button secondary" href="/${locale}/work/">${L.viewWork}<span>→</span></a></div><div class="availability-status"><span class="status-dot"></span><span>${esc(pick(prof.availability,locale))}</span></div></div><aside class="profile-card"><p class="panel-label">${L.profileSnapshot}</p><h2>${esc(site.name)}</h2><p class="profile-role">${esc(pick(prof.role,locale))}</p><dl><div><dt>${locale==='en'?'Location':'Lokasi'}</dt><dd>${esc(pick(prof.location,locale))}</dd></div><div><dt>${L.education}</dt><dd>${esc(pick(prof.education,locale))}</dd></div><div><dt>Email</dt><dd><a href="mailto:${esc(site.email)}">${esc(site.email)}</a></dd></div><div><dt>LinkedIn</dt><dd><a href="${esc(site.linkedin)}" target="_blank">linkedin.com/in/mkfauz</a></dd></div></dl></aside></section><section class="section"><div class="section-header"><div><p class="eyebrow">${L.toolkit}</p><h2>${locale==='en'?'Tools grouped by the systems work they support.':'Tool dikelompokkan berdasarkan pekerjaan sistem yang didukung.'}</h2></div></div><div class="toolkit-grid">${toolkitCards(site,locale)}</div></section><section class="resume-experience"><div class="experience-main"><p class="eyebrow">${L.experience}</p><div class="experience-entry"><h2>${locale==='en'?'Software / Infrastructure Intern':'Software / Infrastructure Intern'}</h2><p class="experience-meta">PT Sakura System Solutions · ${locale==='en'?'August 2026 – Present':'Agustus 2026 – Sekarang'}</p><p>${locale==='en'?'Working across deployment engineering, infrastructure, and internal operational tooling. Deployee is the main systems project: a server-agent framework focused on repeatable deployment, target visibility, exposure configuration, logs, and recovery behavior.':'Bekerja pada deployment engineering, infrastruktur, dan tooling operasional internal. Deployee menjadi proyek sistem utama: framework server-agent yang berfokus pada deployment repeatable, target visibility, exposure configuration, log, dan recovery behavior.'}</p><a class="text-link" href="/${locale}/work/deployee/">${locale==='en'?'Explore Deployee':'Jelajahi Deployee'}<span>→</span></a></div><div class="experience-divider"></div><div class="experience-entry previous"><h3>Backend Engineer Intern</h3><p class="experience-meta">PT Global Data Inspirasi · ${locale==='en'?'September 2024 – July 2025':'September 2024 – Juli 2025'}</p><p>${locale==='en'?'Built and operated FACETRO for Universitas Negeri Semarang across backend modularization, APIs, SSO, storage, reporting, deployment automation, and edge migration.':'Membangun dan mengoperasikan FACETRO untuk Universitas Negeri Semarang melalui modularisasi backend, API, SSO, storage, reporting, deployment automation, dan edge migration.'}</p><a class="text-link" href="/${locale}/work/facetro/">${locale==='en'?'Explore FACETRO':'Jelajahi FACETRO'}<span>→</span></a></div></div><div class="experience-projects"><p class="eyebrow">${L.projectExperience}</p>${selected.map(p=>`<a href="/${locale}/work/${p.slug}/"><span><strong>${esc(p.title)}</strong><small>${esc(p.roleText)} · ${esc(p.progressionText)}</small></span><span>→</span></a>`).join('')}</div></section><section class="section" id="credentials"><div class="section-header"><div><p class="eyebrow">${L.selectedCredentials}</p><h2>${locale==='en'?'Supporting credentials, not substitutes for the work.':'Kredensial pendukung, bukan pengganti pengalaman.'}</h2></div></div><div class="credential-grid">${credentials(site)}</div></section>${closingCta(site,locale,L.resumeCtaTitle,L.resumeCtaCopy,L.openLinkedIn,true)}</div>`;
+  const L = labels[locale];
+  return `<div class="page-shell"><section class="page-hero resume-hero"><div><p class="hand-note">${choose(locale, 'The person behind the projects', 'Orang di balik proyek-proyek ini')}</p><h1>${L.resumeTitle}</h1><p class="hero-lede">${L.resumeCopy}</p><div class="cta-row"><a class="button" href="${esc(site.resume)}" target="_blank" rel="noreferrer">${L.download}</a><a class="text-link" href="mailto:${esc(site.email)}">${L.email}</a></div></div><aside class="profile-note"><p class="hand-note">${esc(site.shortName)} ${star()}</p><h2>${esc(site.name)}</h2><p>${esc(pick(site.profile.role, locale))}</p><p>${esc(pick(site.profile.location, locale))}</p><a href="mailto:${esc(site.email)}">${esc(site.email)}</a></aside></section><section class="section"><div class="section-header"><p class="eyebrow">${L.experienceLabel}</p><h2>${L.experienceTitle}</h2></div>${experience(site, locale, true)}</section><section class="section"><div class="section-header"><p class="eyebrow">${L.tools}</p><h2>${choose(locale, 'The tools follow the problem.', 'Alat mengikuti masalahnya.')}</h2></div><div class="toolkit-grid">${site.toolkit.map(item => `<article><h3>${esc(pick(item.title, locale))}</h3><p>${esc(pick(item.items, locale))}</p></article>`).join('')}</div></section><section class="section"><div class="section-header"><p class="eyebrow">${choose(locale, 'Earlier projects', 'Proyek terdahulu')}</p><h2>${choose(locale, 'A few earlier building blocks.', 'Beberapa langkah sebelumnya.')}</h2></div><div class="earlier-grid">${site.earlierWork.map(item => `<article><p class="eyebrow">${esc(item.year)}</p><h3>${esc(pick(item.title, locale))}</h3><p>${esc(pick(item.description, locale))}</p></article>`).join('')}</div></section><section class="section education-section"><p class="eyebrow">${L.education}</p><h2>${L.educationCopy}</h2><p class="education-school">Universitas Negeri Semarang</p><p>${L.degreeDetail}</p><p>${L.educationNote}</p></section><section class="section" id="credentials"><div class="section-header"><p class="eyebrow">${L.credentials}</p><h2>${choose(locale, 'Still learning. Always useful.', 'Terus belajar. Terus berguna.')}</h2></div><div class="credential-grid">${site.credentials.map(item => `<a class="credential" href="${esc(item.url)}" target="_blank" rel="noreferrer"><strong>${esc(item.title)}</strong><span>${esc(item.issuer)} · ${esc(item.year)}</span><span class="credential-action">${choose(locale, 'View credential', 'Lihat kredensial')}</span></a>`).join('')}</div></section>${contact(site, locale)}</div>`;
 }
 
-function closingCta(site,locale,title,copy,buttonLabel,strong=false) { return `<section class="closing-cta${strong?' strong':''}"><div><p class="eyebrow">${labels[locale].nextStep}</p><h2>${esc(title)}</h2><p>${esc(copy)}</p></div><a class="button" href="${esc(site.linkedin)}" target="_blank" rel="noreferrer">${esc(buttonLabel)}<span>↗</span></a></section>`; }
-
-function article(site, p, body, locale) {
-  const L=labels[locale]; const live=p.liveUrl?`<a class="button" href="${esc(p.liveUrl)}" target="_blank" rel="noreferrer">${esc(p.liveLabelText)}<span>↗</span></a>`:''; const wait=p.waitlist?`<button class="button disabled" disabled>${esc(p.waitlistLabelText)}</button>`:'';
-  return `<article class="article-shell"><header class="article-header"><div class="article-title"><p class="eyebrow">${esc(p.progressionText)} · ${esc(p.year)}</p><h1>${esc(p.title)}</h1><p class="article-deck">${esc(p.summaryText)}</p></div><div class="article-meta"><div><span>${L.role}</span><strong>${esc(p.roleText)}</strong></div><div><span>${L.period}</span><strong>${esc(p.periodText)}</strong></div><div><span>${L.context}</span><strong>${esc(p.organization)}</strong></div><div><span>${L.currentStatus}</span><strong>${esc(p.progressionText)}</strong></div></div><div class="article-actions">${live}${wait}<a class="button secondary" href="/${locale}/work/">${L.articleBack}<span>←</span></a></div><figure class="article-cover"><img src="${esc(p.cover)}" alt="${esc(p.title)} narrative illustration"></figure><aside class="contribution-callout"><span>${L.contribution}</span><p>${esc(p.contributionText)}</p></aside></header><div class="prose">${body}</div>${closingCta(site,locale,L.articleCtaTitle,L.articleCtaCopy,L.connect)}</article>`;
+function article(site, project, body, locale) {
+  const L = labels[locale];
+  const headings = [...body.matchAll(/<h2 id="([^"]+)">(.+?)<\/h2>/g)];
+  const live = project.liveUrl ? `<a class="button" href="${esc(project.liveUrl)}" target="_blank" rel="noreferrer">${esc(pick(project.liveLabel, locale))}</a>` : '';
+  return `<article class="article-shell"><header class="article-header"><a class="text-link breadcrumb" href="/${locale}/work/">${L.back}</a><p class="hand-note">${esc(pick(project.kicker, locale))}</p><h1>${esc(projectTitle(project, locale))}</h1><p class="article-deck">${esc(pick(project.summary, locale))}</p><dl class="article-meta">${[[L.role, project.role], [L.period, project.period], [L.context, project.organization], [L.status, project.progressionLabel]].map(([key, value]) => `<div><dt>${key}</dt><dd>${esc(pick(value, locale))}</dd></div>`).join('')}</dl><figure class="article-cover">${projectImage(project, locale, true)}<figcaption>${esc(pick(project.coverCaption, locale))}</figcaption></figure><div class="article-summary"><div><p class="eyebrow">${L.contribution}</p><p>${esc(pick(project.contribution, locale))}</p></div><div><p class="eyebrow">${L.outcome}</p><p>${esc(pick(project.outcome, locale))}</p></div></div>${live ? `<div class="article-actions">${live}</div>` : ''}</header><div class="article-layout"><nav class="article-toc" aria-label="${L.contents}"><p class="eyebrow">${L.contents}</p>${headings.map(([, id, title]) => `<a href="#${id}">${title}</a>`).join('')}</nav><div class="prose">${body}</div></div>${contact(site, locale, true)}</article>`;
 }
 
-async function copyDir(from,to){await fs.mkdir(to,{recursive:true});for(const e of await fs.readdir(from,{withFileTypes:true})){const a=path.join(from,e.name),b=path.join(to,e.name);e.isDirectory()?await copyDir(a,b):await fs.copyFile(a,b)}}
-async function write(rel, content){const target=path.join(dist,rel);await fs.mkdir(path.dirname(target),{recursive:true});await fs.writeFile(target,content)}
-
-async function main(){
- const site=JSON.parse(await fs.readFile(path.join(src,'data','site.json'),'utf8')); const projects=JSON.parse(await fs.readFile(path.join(src,'data','projects.json'),'utf8')); const base=await fs.readFile(path.join(src,'templates','base.html'),'utf8');
- await fs.rm(dist,{recursive:true,force:true}); await fs.mkdir(dist,{recursive:true}); await copyDir(path.join(root,'public'),dist); await fs.mkdir(path.join(dist,'assets'),{recursive:true}); await fs.copyFile(path.join(src,'styles','global.css'),path.join(dist,'assets','global.css')); await fs.copyFile(path.join(root,'public','site.js'),path.join(dist,'assets','site.js')); await copyDir(path.join(src,'images'),path.join(dist,'assets','images'));
- const renderPage=async(locale,rel,active,title,description,content,og)=>{const currentPath=`/${locale}/${rel}`.replace(/\/+/g,'/');const en=currentPath.replace(`/${locale}/`,'/en/'),id=currentPath.replace(`/${locale}/`,'/id/');const seoLinks=site.siteUrl?`<meta property="og:url" content="${esc(site.siteUrl+currentPath)}"><meta property="og:image" content="${esc(site.siteUrl+og)}"><link rel="canonical" href="${esc(site.siteUrl+currentPath)}"><link rel="alternate" hreflang="en" href="${esc(site.siteUrl+en)}"><link rel="alternate" hreflang="id" href="${esc(site.siteUrl+id)}">`:'';const html=template(base,{locale,title:esc(title),description:esc(description),seoLinks,skipLabel:labels[locale].skip,header:header(site,locale,active,currentPath),content,footer:footer(site,locale)});await write(path.join(locale,rel,'index.html'),html)};
- for(const locale of locales){
-  await renderPage(locale,'','home',`${site.name} | ${pick(site.profile.role,locale)}`,pick(site.profile.summary,locale),home(site,projects,locale),'/assets/images/projects/deployee/cover.svg');
-  await renderPage(locale,'work/','work',`${labels[locale].work} | ${site.name}`,labels[locale].workCopy,work(site,projects,locale),'/assets/images/projects/deployee/cover.svg');
-  await renderPage(locale,'resume/','resume',`${labels[locale].resume} | ${site.name}`,labels[locale].resumeCopy,resume(site,projects,locale),'/assets/images/projects/deployee/cover.svg');
-  for(const raw of projects){const p=localizedProject(raw,locale);const bodyRaw=await fs.readFile(path.join(src,'portfolio',raw.slug,`${locale}.md`),'utf8');await renderPage(locale,`work/${raw.slug}/`,'work',`${raw.title} | ${site.name}`,p.summaryText,article(site,p,markdown(bodyRaw),locale),raw.cover)}
- }
- await write('index.html',`<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>${esc(site.name)}</title><script>const l=localStorage.getItem('portfolio-locale');location.replace(l==='id'?'/id/':'/en/')</script><noscript><meta http-equiv="refresh" content="0;url=/en/"></noscript></head><body><a href="/en/">English</a> · <a href="/id/">Indonesia</a></body></html>`);
- await write('404.html',`<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width"><link rel="stylesheet" href="/assets/global.css"><title>404 | ${esc(site.name)}</title></head><body><main class="page-shell"><section class="error-page"><p class="eyebrow">404</p><h1>That route does not exist.</h1><p>The failure state is at least honest.</p><a class="button" href="/en/">Go home</a></section></main></body></html>`);
- if(site.siteUrl){const urls=[];for(const locale of locales){urls.push(`${site.siteUrl}/${locale}/`,`${site.siteUrl}/${locale}/work/`,`${site.siteUrl}/${locale}/resume/`,...projects.map(p=>`${site.siteUrl}/${locale}/work/${p.slug}/`))}await fs.writeFile(path.join(dist,'sitemap.xml'),`<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${urls.map(u=>`<url><loc>${esc(u)}</loc></url>`).join('')}</urlset>`)}
- console.log(`Built ${projects.length} projects in ${locales.length} locales.`);
+async function copyDir(from, to) {
+  await fs.mkdir(to, { recursive: true });
+  for (const entry of await fs.readdir(from, { withFileTypes: true })) {
+    const a = path.join(from, entry.name), b = path.join(to, entry.name);
+    if (entry.isDirectory()) await copyDir(a, b);
+    else await fs.copyFile(a, b);
+  }
 }
-main().catch(e=>{console.error(e.stack||e);process.exit(1)});
+
+async function write(relativePath, content) {
+  const target = path.join(dist, relativePath);
+  await fs.mkdir(path.dirname(target), { recursive: true });
+  await fs.writeFile(target, content);
+}
+
+async function main() {
+  const site = JSON.parse(await fs.readFile(path.join(src, 'data/site.json'), 'utf8'));
+  const projects = JSON.parse(await fs.readFile(path.join(src, 'data/projects.json'), 'utf8'));
+  const base = await fs.readFile(path.join(src, 'templates/base.html'), 'utf8');
+  await fs.rm(dist, { recursive: true, force: true });
+  await copyDir(path.join(root, 'public'), dist);
+  await fs.mkdir(path.join(dist, 'assets'), { recursive: true });
+  await fs.copyFile(path.join(src, 'styles/global.css'), path.join(dist, 'assets/global.css'));
+  await fs.copyFile(path.join(root, 'public/site.js'), path.join(dist, 'assets/site.js'));
+  await copyDir(path.join(src, 'images'), path.join(dist, 'assets/images'));
+  const urls = [];
+  async function renderPage(locale, relativePath, active, title, description, content, ogImage) {
+    const currentPath = `/${locale}/${relativePath}`, baseUrl = site.siteUrl.replace(/\/$/, '');
+    const alternates = locales.map(language => `<link rel="alternate" hreflang="${language}" href="${esc(baseUrl + currentPath.replace(`/${locale}/`, `/${language}/`))}">`).join('\n');
+    const seoLinks = baseUrl ? `<link rel="canonical" href="${esc(baseUrl + currentPath)}">${alternates}<meta property="og:url" content="${esc(baseUrl + currentPath)}"><meta property="og:image" content="${esc(baseUrl + ogImage)}"><meta name="twitter:card" content="summary_large_image">` : '';
+    const html = template(base, { locale, title: esc(title), description: esc(description), seoLinks, skipLabel: labels[locale].skip, header: header(site, locale, active, currentPath), content, footer: footer(site, locale) });
+    await write(path.join(locale, relativePath, 'index.html'), html);
+    urls.push(baseUrl + currentPath);
+  }
+  const ogImage = '/assets/images/doodles/maker-at-work.png';
+  for (const locale of locales) {
+    await renderPage(locale, '', 'home', `${site.name} | Software Engineer`, pick(site.profile.summary, locale), home(site, projects, locale), ogImage);
+    await renderPage(locale, 'work/', 'work', `${labels[locale].work} | ${site.name}`, labels[locale].workCopy, work(site, projects, locale), ogImage);
+    await renderPage(locale, 'resume/', 'resume', `${labels[locale].resume} | ${site.name}`, labels[locale].resumeCopy, resume(site, projects, locale), ogImage);
+    for (const project of projects) {
+      const body = markdown(await fs.readFile(path.join(src, 'portfolio', project.slug, `${locale}.md`), 'utf8'));
+      await renderPage(locale, `work/${project.slug}/`, 'work', `${projectTitle(project, locale)} | ${site.name}`, pick(project.summary, locale), article(site, project, body, locale), ogImage);
+    }
+  }
+  await write('index.html', `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>${esc(site.name)}</title><script>let l='en';try{if(localStorage.getItem('portfolio-locale')==='id')l='id'}catch{}location.replace('/'+l+'/')</script><noscript><meta http-equiv="refresh" content="0;url=/en/"></noscript></head><body><a href="/en/">English</a> · <a href="/id/">Indonesia</a></body></html>`);
+  await write('404.html', template(base, { locale: 'en', title: `Page not found | ${esc(site.name)}`, description: 'Find your way back to the portfolio.', seoLinks: '', skipLabel: 'Skip to content', header: header(site, 'en', '', '/en/'), footer: footer(site, 'en'), content: '<section class="page-shell error-page"><p class="hand-note">A small detour.</p><h1>This page is still a blank sheet.</h1><p>Let’s get you back to something useful.</p><a class="button" href="/en/">Back home</a></section>' }));
+  if (site.siteUrl) {
+    await write('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${urls.map(url => `<url><loc>${esc(url)}</loc></url>`).join('')}</urlset>`);
+    await write('robots.txt', `User-agent: *\nAllow: /\nSitemap: ${site.siteUrl}/sitemap.xml\n`);
+  }
+  console.log(`Built ${projects.length} projects in ${locales.length} locales (${urls.length} content pages).`);
+}
+
+main().catch(error => { console.error(error); process.exitCode = 1; });

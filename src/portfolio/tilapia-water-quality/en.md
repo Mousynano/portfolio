@@ -1,6 +1,10 @@
+## From readings to a defensible explanation
+
+A sensor reading is an observation, not a complete conclusion about an aquaculture system. My work on this collaboration concerns how the study is framed, reviewed, and explained. The conceptual illustration does not imply that animal trials were performed.
+
 ## Collaboration scope
 
-This submitted study explores sensor monitoring and fuzzy logic for interpreting water-quality conditions in tilapia cultivation. The embedded implementation and primary system development were led by another author, so this page focuses on my research and publication contribution.
+This collaborative study explores sensor monitoring and fuzzy logic for interpreting water-quality conditions in tilapia cultivation. The embedded implementation and primary system development were led by another author, so this page focuses on my research and publication contribution.
 
 ## My contribution
 
@@ -14,4 +18,4 @@ The project demonstrates work across engineering and research communication with
 
 ## Status
 
-The manuscript is submitted. This portfolio summary does not expose the unpublished paper or claim that the research has completed peer review.
+This page describes a research collaboration and my documented contribution. Current submission or peer-review status is not established by the material reviewed for this portfolio update, so no publication-stage claim is made.

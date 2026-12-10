@@ -1,3 +1,7 @@
+## Start with the person at the door
+
+For someone arriving at a university building, the task is simple: get in, record attendance, and continue the day. Behind that interaction, access devices, identity, backend services, storage, and reports need to agree. My internship work focused on making those pieces work together.
+
 ## Why the system existed
 
 FACETRO supports face-recognition attendance, reporting, and door-access workflows at Universitas Negeri Semarang. During my internship, it was used across FIPP, the Faculty of Engineering, and the Digital Center for the PRIGEL program. The challenge was not merely to return a recognition result. The surrounding platform also had to manage profiles, attendance logs, device activity, protected images, reports, notifications, and deployment across cloud and edge infrastructure.
@@ -37,6 +41,12 @@ The platform work was broader than recognition inference. It included secure log
 The backend responsibilities became more modular, object storage was separated from the application server, and operational workflows such as SSO, recap generation, protected files, and container management became part of the deployed platform. The migration work also moved backend and ML services from a GCP-based environment toward Huawei Atlas edge infrastructure.
 
 The report records an average total processing time of 407.21 ms across backend and ML stages during phase testing. I do not claim user-growth or deployment-time improvements because those metrics were not collected during the engagement.
+
+## Working through an access incident
+
+A door-access incident made the operational impact immediate. I collaborated with hardware engineers under tight deadlines on card-based entry and touchless exit independent of facial recognition. The change connected software decisions with a physical workflow people depended on.
+
+The migration to Huawei Atlas removed recurring cloud hosting charges for the migrated workloads. That does not mean the on-premise hardware and operations were free. NGINX load balancing and WebSocket session affinity supported the deployment design, with performance parity as a target rather than a claimed measured improvement.
 
 ## Constraints and lessons
 

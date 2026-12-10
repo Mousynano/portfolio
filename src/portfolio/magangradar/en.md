@@ -1,3 +1,7 @@
+## A shortlist is more useful than a long list
+
+Finding thousands of opportunities does not tell a candidate which ones deserve attention. MagangRadar starts with a CV, narrows an indexed set of listings, and explains the recommendations. The 21,985 figure describes the indexed dataset snapshot, not the number of users or currently open roles.
+
 ## The problem
 
 A catalogue containing tens of thousands of internship listings is technically searchable, but still difficult to prioritize. Candidates need to know which opportunities match their evidence, which ones are highly competitive, what gaps remain, and what to improve before applying.

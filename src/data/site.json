@@ -1,7 +1,7 @@
 {
   "name": "Muhamad Kurniawan Fauzi",
   "shortName": "Fauzi",
-  "siteUrl": "",
+  "siteUrl": "https://mkfauz.netlify.app",
   "email": "krnwnfauzi19@gmail.com",
   "linkedin": "https://linkedin.com/in/mkfauz",
   "resume": "/resume.pdf",
@@ -12,50 +12,58 @@
   ],
   "profile": {
     "role": {
-      "en": "Software Engineer focused on Backend, Infrastructure & Deployment Systems",
-      "id": "Software Engineer dengan fokus Backend, Infrastruktur & Deployment Systems"
+      "en": "Software Engineer · Backend & Deployment Systems",
+      "id": "Software Engineer · Backend & Sistem Deployment"
     },
     "headline": {
-      "en": "I build the layer between software and where it actually runs.",
-      "id": "Saya membangun penghubung antara software dan tempat ia benar-benar berjalan."
+      "en": "I build software. And the things that keep it running.",
+      "id": "Saya membangun software. Juga sistem yang menjaganya berjalan."
     },
     "summary": {
-      "en": "I work across backend systems, infrastructure, deployment automation, and technical integration. My strongest projects come from turning messy operational constraints into software that can be deployed, observed, recovered, and handed off clearly.",
-      "id": "Saya bekerja di area backend, infrastruktur, otomasi deployment, dan integrasi teknis. Proyek terkuat saya lahir dari mengubah constraint operasional yang berantakan menjadi software yang bisa dideploy, diamati, dipulihkan, dan di-handoff dengan jelas."
+      "en": "I’m Fauzi, a software engineer in Jakarta. I make backend services, tools for shipping software, and small systems that solve everyday problems.",
+      "id": "Saya Fauzi, software engineer di Jakarta. Saya membangun backend, alat untuk merilis software, dan sistem kecil yang memecahkan masalah sehari-hari."
     },
     "availability": {
-      "en": "Open to early-career FDE, Solutions Architecture, Backend, and DevOps opportunities",
-      "id": "Terbuka untuk peluang early-career FDE, Solutions Architecture, Backend, dan DevOps"
+      "en": "Open to early-career software & platform engineering roles",
+      "id": "Terbuka untuk posisi awal karier software & platform engineering"
     },
     "location": {
       "en": "Jakarta, Indonesia",
       "id": "Jakarta, Indonesia"
     },
     "education": {
-      "en": "Bachelor of Computer Engineering (S.T.), Universitas Negeri Semarang, 2026",
-      "id": "Sarjana Teknik Komputer (S.T.), Universitas Negeri Semarang, 2026"
+      "en": "B.Eng. in Computer Engineering · Universitas Negeri Semarang · 2026",
+      "id": "S.T. Teknik Komputer · Universitas Negeri Semarang · 2026"
+    },
+    "headlineLead": {
+      "en": "I build software.",
+      "id": "Saya membangun software."
+    },
+    "headlineMark": {
+      "en": "And keep it running.",
+      "id": "Juga sistem di baliknya."
     }
   },
   "proof": [
     {
-      "value": "v1.9.0",
-      "en": "Deployee internal framework iteration",
-      "id": "iterasi internal framework Deployee"
-    },
-    {
       "value": "11 months",
-      "en": "production engineering on FACETRO",
-      "id": "engineering production pada FACETRO"
+      "idValue": "11 bulan",
+      "en": "building and operating FACETRO during my internship",
+      "id": "membangun dan mengoperasikan FACETRO selama magang",
+      "slug": "facetro"
     },
     {
       "value": "21,985",
-      "en": "internship listings indexed in MagangRadar",
-      "id": "lowongan magang terindeks di MagangRadar"
+      "idValue": "21.985",
+      "en": "internship listings in MagangRadar’s indexed dataset",
+      "id": "lowongan dalam dataset yang diindeks MagangRadar",
+      "slug": "magangradar"
     },
     {
-      "value": "30×",
-      "en": "independent runs per objective in current ACC experiments",
-      "id": "independent run per objective pada eksperimen ACC saat ini"
+      "value": "6",
+      "en": "algorithms compared in my ACC simulation study",
+      "id": "algoritme yang dibandingkan dalam studi simulasi ACC",
+      "slug": "adaptive-cruise-control"
     }
   ],
   "capabilities": [
@@ -107,75 +115,66 @@
   "principles": [
     {
       "title": {
-        "en": "Make operations visible",
-        "id": "Buat operasi terlihat"
+        "en": "Start with the actual problem.",
+        "id": "Mulai dari masalah sebenarnya."
       },
       "description": {
-        "en": "A deployment is not finished when it starts. Logs, health, state, rollback, and failure boundaries should remain inspectable.",
-        "id": "Deployment belum selesai hanya karena berhasil start. Log, health, state, rollback, dan failure boundary harus tetap bisa diperiksa."
+        "en": "A blocked door, a repeated deployment, a slow manual task. Understand the people and constraints before choosing tools.",
+        "id": "Pintu yang bermasalah, deployment berulang, tugas manual yang lambat. Pahami orang dan batasannya sebelum memilih alat."
       }
     },
     {
       "title": {
-        "en": "Design around the real constraint",
-        "id": "Desain dari constraint nyata"
+        "en": "Keep the moving parts understandable.",
+        "id": "Buat bagian sistem mudah dipahami."
       },
       "description": {
-        "en": "Network access, client environments, ownership, and team workflow matter as much as the application code.",
-        "id": "Akses jaringan, environment client, ownership, dan workflow tim sama pentingnya dengan application code."
+        "en": "Prefer a clear workflow and predictable behavior. Explain the decisions so another person can operate the system.",
+        "id": "Utamakan alur yang jelas dan perilaku yang dapat diprediksi. Jelaskan keputusan agar orang lain bisa mengoperasikannya."
       }
     },
     {
       "title": {
-        "en": "Leave a system others can operate",
-        "id": "Tinggalkan sistem yang bisa dioperasikan orang lain"
+        "en": "Check what happens when it breaks.",
+        "id": "Periksa saat ada yang gagal."
       },
       "description": {
-        "en": "Prefer explicit configuration, predictable recovery, and documentation over cleverness that only survives in the author’s head.",
-        "id": "Utamakan konfigurasi eksplisit, recovery yang predictable, dan dokumentasi daripada kecerdikan yang hanya hidup di kepala pembuatnya."
+        "en": "A successful start is only the beginning. Inspect state, test failure paths, and be clear about what has been verified.",
+        "id": "Berhasil menyala baru langkah awal. Periksa state, uji jalur kegagalan, dan jelaskan apa yang sudah diverifikasi."
       }
     }
   ],
   "toolkit": [
     {
-      "icon": "code",
       "title": {
         "en": "Languages",
         "id": "Bahasa"
       },
-      "items": "Python, JavaScript, TypeScript, SQL, C/C++"
+      "items": "Go, Python, JavaScript, TypeScript, C/C++, SQL, Bash"
     },
     {
-      "icon": "api",
       "title": {
-        "en": "Backend & Data",
-        "id": "Backend & Data"
+        "en": "Backend & data",
+        "id": "Backend & data"
       },
-      "items": "Node.js, Express, FastAPI, REST APIs, WebSocket, PostgreSQL, MySQL, Prisma, SQLAlchemy"
+      "items": "Node.js, Express, Django, REST APIs, WebSocket, PostgreSQL, MySQL, SQLite, MinIO"
     },
     {
-      "icon": "container",
       "title": {
-        "en": "Infrastructure & Delivery",
-        "id": "Infrastruktur & Delivery"
+        "en": "Delivery & infrastructure",
+        "id": "Delivery & infrastruktur"
       },
-      "items": "Linux, Docker, Podman, Compose, NGINX, Cloudflare Tunnel, DNS, Gitea, GitHub Actions"
+      "items": "Linux, Docker, Compose, NGINX, GitHub Actions, Gitea, Google Cloud Platform"
     },
     {
-      "icon": "check",
       "title": {
-        "en": "Operations & Reliability",
-        "id": "Operasi & Reliability"
+        "en": "Research & devices",
+        "id": "Riset & perangkat"
       },
-      "items": "Health checks, logs, deployment state, rollback/LKG patterns, blue-green concepts, runtime exposure"
-    },
-    {
-      "icon": "brain",
-      "title": {
-        "en": "Applied AI & Systems",
-        "id": "Applied AI & Systems"
-      },
-      "items": "Model evaluation, optimization experiments, evidence pipelines, Gemini workflows, MinIO, ESP32 integration"
+      "items": {
+        "en": "Numerical simulation, optimization, statistical analysis, ESP32, FreeRTOS, LVGL",
+        "id": "Simulasi numerik, optimasi, analisis statistik, ESP32, FreeRTOS, LVGL"
+      }
     }
   ],
   "credentials": [
@@ -214,6 +213,86 @@
       "issuer": "Digital Talent Scholarship",
       "year": "2026",
       "url": "/credentials/network-administrator-fundamentals.jpg"
+    }
+  ],
+  "github": "https://github.com/Mousynano",
+  "updated": "2026-12-10",
+  "experience": [
+    {
+      "company": "PT Sakura System Solutions",
+      "title": {
+        "en": "IT Infrastructure Intern",
+        "id": "IT Infrastructure Intern"
+      },
+      "period": {
+        "en": "Aug 2026 – Present",
+        "id": "Agu 2026 – Sekarang"
+      },
+      "slug": "deployee",
+      "summary": {
+        "en": "Making internal software delivery easier to operate. I initiated Deployee and work with Development and Infrastructure teams on deployment, networking, configuration, and acceptance testing.",
+        "id": "Membuat proses pengiriman software internal lebih mudah dioperasikan. Saya menginisiasi Deployee dan bekerja bersama tim Development serta Infrastructure pada deployment, jaringan, konfigurasi, dan pengujian penerimaan."
+      },
+      "bullets": [
+        {
+          "en": "Built a Go server-agent deployment system with React and Docker; the documented internal rollout covers two production servers and three agents.",
+          "id": "Membangun sistem deployment server-agent dengan Go, React, dan Docker; rollout internal yang terdokumentasi mencakup dua server production dan tiga agen."
+        },
+        {
+          "en": "Worked on asynchronous operations, durable state, runtime checks, and recovery; the latest candidate still requires host qualification.",
+          "id": "Mengerjakan operasi asinkron, state persisten, pemeriksaan runtime, dan recovery; kandidat terbaru masih memerlukan kualifikasi pada host."
+        }
+      ]
+    },
+    {
+      "company": "PT Global Data Inspirasi",
+      "title": {
+        "en": "Backend Engineer Intern",
+        "id": "Backend Engineer Intern"
+      },
+      "period": {
+        "en": "Sep 2024 – Jul 2025",
+        "id": "Sep 2024 – Jul 2025"
+      },
+      "slug": "facetro",
+      "summary": {
+        "en": "Worked on FACETRO, a university attendance and access system. My work connected backend services, physical access devices, reporting, and cloud-to-edge infrastructure.",
+        "id": "Mengerjakan FACETRO, sistem presensi dan akses di lingkungan universitas. Pekerjaan saya menghubungkan backend, perangkat akses fisik, pelaporan, dan migrasi infrastruktur cloud ke edge."
+      },
+      "bullets": [
+        {
+          "en": "Collaborated with hardware engineers under tight deadlines on card-based entry and touchless exit after an access incident.",
+          "id": "Berkolaborasi dengan engineer hardware dalam tenggat ketat untuk akses masuk berbasis kartu dan keluar tanpa sentuh setelah insiden akses."
+        },
+        {
+          "en": "Split backend responsibilities and helped migrate application and ML workloads from GCP to Huawei Atlas 500; built reporting workflows supporting 107 employees.",
+          "id": "Memisahkan tanggung jawab backend dan membantu migrasi aplikasi serta ML dari GCP ke Huawei Atlas 500; membangun pelaporan yang mendukung 107 pegawai."
+        }
+      ]
+    }
+  ],
+  "earlierWork": [
+    {
+      "title": {
+        "en": "Village community website",
+        "id": "Website komunitas desa"
+      },
+      "year": "2025",
+      "description": {
+        "en": "Built and deployed a website for KKN Desa Gandu using Next.js, Netlify, and Cloudflare DNS for community documentation and digital archiving.",
+        "id": "Membangun dan men-deploy website KKN Desa Gandu dengan Next.js, Netlify, dan Cloudflare DNS untuk dokumentasi masyarakat dan arsip digital."
+      }
+    },
+    {
+      "title": {
+        "en": "ESP32 environmental monitoring",
+        "id": "Pemantauan lingkungan dengan ESP32"
+      },
+      "year": "2024",
+      "description": {
+        "en": "Built an IoT and wireless-sensor-network prototype for temperature and humidity monitoring in a smart broiler-farming research project.",
+        "id": "Membangun prototipe IoT dan wireless sensor network untuk pemantauan suhu serta kelembapan dalam proyek riset peternakan ayam broiler cerdas."
+      }
     }
   ]
 }

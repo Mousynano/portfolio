@@ -1,39 +1,46 @@
-## Why the framework existed
+## The everyday problem
 
-The deployment problem at PT Sakura System Solutions was not simply “how do we run containers.” Different customer environments could have different configuration, network access, and operational constraints. A manual package-and-deploy workflow becomes fragile when the person deploying must repeatedly coordinate files, ports, environment-specific values, and recovery steps across separate targets.
+Updating an application on one server can be straightforward. Now imagine doing it for several customers: each has different settings, network rules, and ways to recover if something goes wrong. Copying files and remembering which version went where quickly becomes difficult.
 
-Deployee started as a proof of concept for making that workflow more consistent without pretending every customer environment is identical.
+At PT Sakura System Solutions, I initiated Deployee to make that coordination more explicit. It is an internal deployment system: a central place to prepare software delivery, send work to target environments, and inspect what happened.
 
-## The architecture I chose
+## My part in the work
 
-I designed the system around a **server-agent** model. The central server manages deployment intent and visibility, while an agent runs inside each target environment and performs the local deployment work.
+As an IT Infrastructure Intern, I have been the primary implementer of the system, working with the Development and Infrastructure teams on requirements and acceptance testing. My contribution spans the Go backend, server-agent communication, React interface, Docker integration, persistent state, and operational workflows.
 
-The important constraint was connectivity. Instead of requiring every target environment to expose a new inbound management port, the agent can initiate communication outward to the server. That makes the deployment model easier to fit into environments where inbound access is restricted or operationally expensive to coordinate.
+The documented internal rollout covers two production servers and three deployment agents. That describes the internal usage recorded in the December CV, not a claim that every subsequent build has passed production qualification.
 
-The framework evolved through multiple internal iterations and reached **v1.9.0** during the internship.
+## Why a server and an agent
 
-## What I implemented
+A server coordinates the work. An agent runs near the application and performs local operations. The agent initiates requests to the server, so a target does not need to expose an additional inbound management port just to receive work.
 
-My role on the PoC has been closer to a small product owner plus implementer than a narrow ticket executor. I have been responsible for the technical decisions and implementation around:
+This follows a practical constraint: deployment tooling should fit the network it is given. It cannot assume that every customer will change firewall rules or allow inbound SSH access.
 
-- server-agent deployment flow and target state;
-- deployment plans, current state, and deployment history;
-- configuration, secrets, volumes, networks, and container lifecycle operations;
-- runtime exposure choices for local-only, host-bound, and all-interface access;
-- reverse-proxy and Cloudflare Tunnel setup paths;
-- container logs and resource visibility;
-- rollback and Last Known Good recovery behavior;
-- blue-green deployment concepts for reducing recovery risk;
-- production-pilot deployment and office DNS integration.
+## Making the workflow understandable
 
-## Operational thinking behind it
+An application definition describes what should run and the configuration it needs. A deployment connects that definition to a target environment. Operators prepare and approve changes, while the agent reports the result of local execution.
 
-The framework is deliberately shaped around day-two operations. A deployment interface is not very useful if the operator can launch a container but cannot tell what is running, inspect logs, understand an exposure failure, or recover when a release causes trouble.
+My work includes:
 
-That is why the progression of the project moved from “send a deployment” toward a more explicit state model: what is planned, what is current, what happened previously, what the target reports, and what recovery path is available.
+- explicit deployment plans and application lifecycle operations;
+- environment configuration, networks, and persistent storage boundaries;
+- asynchronous runtime tasks, cancellation behavior, and operation receipts;
+- persistence of workflow state across service restarts;
+- runtime observations, logs, and health validation;
+- recovery paths and acceptance tests for failures and interrupted operations.
 
-## Boundaries
+Keeping intent separate from observed runtime state matters. A request being accepted is not the same as the application reaching the requested state.
 
-Deployee is an internal company project and is still a pilot, not a public commercial platform. I describe the engineering patterns and my contribution without publishing client data, credentials, proprietary deployment details, or claiming rollout scale that has not been validated.
+## The decisions changed as the system evolved
 
-The strongest portfolio value is therefore the systems problem itself: turning heterogeneous deployment constraints into a workflow that is more visible, repeatable, and recoverable.
+Earlier iterations explored managed blue-green deployment and automated Last Known Good recovery. The V2 scope removed managed blue-green and deferred automated LKG, keeping manual rollback and transactional recovery as the intended direction.
+
+Those earlier ideas are part of the project’s history. They are not advertised here as current, fully qualified features. A rollback also cannot promise to reverse arbitrary writes to external systems or restore a process’s memory.
+
+## Current evidence and limits
+
+The latest reviewed build is **v2.1.0, 10 December 2026, snapshot3**. It is a qualification candidate focused on runtime task cancellation, persistence, and compensation boundaries.
+
+The handoff records passing local Go, race, frontend, migration, and package checks. It also records that real Docker-host qualification, live upgrade, and browser acceptance were not performed for that candidate. Production/stable acceptance remains open.
+
+The engineering achievement is building and iterating an internal delivery system under real operational constraints. Its current qualification boundary is part of the story, too. Client configurations, credentials, and internal operational data are kept out of this public case study.

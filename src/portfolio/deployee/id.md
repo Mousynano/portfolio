@@ -1,39 +1,46 @@
-## Kenapa framework ini dibuat
+## Masalah sehari-harinya
 
-Masalah deployment di PT Sakura System Solutions bukan sekadar “bagaimana menjalankan container.” Setiap environment customer dapat memiliki konfigurasi, akses jaringan, dan constraint operasional yang berbeda. Workflow kirim package lalu deploy secara manual menjadi rapuh ketika orang yang melakukan deployment harus berulang kali mengoordinasikan file, port, nilai environment, dan langkah recovery pada target yang berbeda.
+Memperbarui aplikasi pada satu server biasanya cukup sederhana. Sekarang bayangkan pekerjaan yang sama untuk beberapa pelanggan: pengaturan, aturan jaringan, dan cara pemulihannya berbeda-beda. Menyalin file sambil mengingat versi mana berada di server mana cepat menjadi rumit.
 
-Deployee dimulai sebagai proof of concept untuk membuat workflow tersebut lebih konsisten tanpa berpura-pura bahwa semua environment customer itu identik.
+Di PT Sakura System Solutions, saya menginisiasi Deployee untuk membuat koordinasi tersebut lebih jelas. Ini adalah sistem deployment internal: tempat untuk menyiapkan pengiriman software, mengirim pekerjaan ke lingkungan tujuan, dan memeriksa hasilnya.
 
-## Arsitektur yang saya pilih
+## Peran saya
 
-Saya merancang sistem dengan model **server-agent**. Server pusat mengelola deployment intent dan visibility, sedangkan agent berjalan di setiap target environment dan melakukan pekerjaan deployment secara lokal.
+Sebagai IT Infrastructure Intern, saya menjadi implementer utama dan bekerja bersama tim Development serta Infrastructure dalam penyusunan kebutuhan dan pengujian penerimaan. Kontribusi saya mencakup backend Go, komunikasi server-agent, antarmuka React, integrasi Docker, state persisten, dan alur operasional.
 
-Constraint pentingnya adalah connectivity. Daripada mewajibkan setiap target membuka management port inbound baru, agent dapat memulai komunikasi keluar menuju server. Model ini lebih mudah dipasang pada environment yang akses inbound-nya dibatasi atau mahal secara operasional untuk dikoordinasikan.
+Rollout internal yang terdokumentasi mencakup dua server production dan tiga agen deployment. Angka ini menggambarkan penggunaan internal pada CV Desember, bukan klaim bahwa setiap build berikutnya sudah lolos kualifikasi production.
 
-Framework berkembang melalui beberapa iterasi internal dan mencapai **v1.9.0** selama masa magang.
+## Mengapa memakai server dan agen
 
-## Yang saya implementasikan
+Server mengoordinasikan pekerjaan. Agen berada di dekat aplikasi dan menjalankan operasi lokal. Agen memulai request ke server, sehingga target tidak perlu membuka port manajemen inbound tambahan hanya untuk menerima pekerjaan.
 
-Peran saya pada PoC lebih dekat ke small product owner sekaligus implementer dibanding sekadar menjalankan ticket. Saya menangani keputusan teknis dan implementasi untuk:
+Desain ini mengikuti batasan praktis: alat deployment perlu menyesuaikan diri dengan jaringan yang tersedia. Sistem tidak bisa mengasumsikan setiap pelanggan akan mengubah firewall atau mengizinkan akses SSH inbound.
 
-- server-agent deployment flow dan target state;
-- deployment plan, current state, dan deployment history;
-- configuration, secret, volume, network, dan container lifecycle operation;
-- pilihan runtime exposure untuk local-only, host-bound, dan all-interface access;
-- setup path reverse proxy dan Cloudflare Tunnel;
-- container log dan resource visibility;
-- rollback dan Last Known Good recovery behavior;
-- konsep blue-green deployment untuk mengurangi risiko recovery;
-- deployment pilot production dan integrasi DNS kantor.
+## Membuat alurnya mudah dipahami
 
-## Cara berpikir operasional di baliknya
+Definisi aplikasi menjelaskan apa yang perlu berjalan beserta konfigurasinya. Deployment menghubungkan definisi tersebut dengan lingkungan tujuan. Operator menyiapkan dan menyetujui perubahan, lalu agen melaporkan hasil eksekusi lokal.
 
-Framework ini sengaja dibentuk berdasarkan operasi setelah deployment. Interface deployment tidak terlalu berguna kalau operator bisa menyalakan container tetapi tidak bisa melihat apa yang berjalan, memeriksa log, memahami exposure failure, atau melakukan recovery ketika sebuah release bermasalah.
+Pekerjaan saya meliputi:
 
-Karena itu progres proyek bergeser dari sekadar “mengirim deployment” menuju state model yang lebih eksplisit: apa yang direncanakan, apa yang sedang berjalan, apa yang terjadi sebelumnya, apa yang dilaporkan target, dan recovery path apa yang tersedia.
+- deployment plan dan operasi lifecycle aplikasi yang eksplisit;
+- konfigurasi environment, jaringan, dan batas kepemilikan storage persisten;
+- task runtime asinkron, perilaku pembatalan, dan receipt operasi;
+- penyimpanan state alur kerja agar bertahan saat service restart;
+- pengamatan runtime, log, dan validasi kesehatan;
+- jalur recovery serta pengujian penerimaan untuk kegagalan dan operasi terputus.
 
-## Batasan
+Memisahkan intent dari kondisi runtime yang teramati itu penting. Request yang diterima belum berarti aplikasi sudah mencapai kondisi yang diminta.
 
-Deployee adalah proyek internal perusahaan dan masih berupa pilot, bukan platform komersial publik. Saya hanya memaparkan pola engineering dan kontribusi saya tanpa membuka data client, credential, detail deployment proprietary, atau mengklaim skala rollout yang belum tervalidasi.
+## Keputusan berubah seiring perkembangan
 
-Nilai portfolio terkuat dari proyek ini adalah problem sistemnya: mengubah deployment constraint yang heterogen menjadi workflow yang lebih visible, repeatable, dan recoverable.
+Iterasi sebelumnya mengeksplorasi managed blue-green deployment dan recovery Last Known Good otomatis. Scope V2 menghapus managed blue-green dan menunda LKG otomatis, dengan arah manual rollback dan transactional recovery.
+
+Ide sebelumnya tetap menjadi bagian sejarah proyek. Fitur tersebut tidak ditampilkan sebagai kemampuan terkini yang sudah sepenuhnya dikualifikasi. Rollback juga tidak berarti membatalkan sembarang penulisan ke sistem eksternal atau memulihkan memori proses.
+
+## Bukti dan batas saat ini
+
+Build terbaru yang ditinjau adalah **v2.1.0, 10 Desember 2026, snapshot3**. Statusnya kandidat kualifikasi yang berfokus pada pembatalan task runtime, persistensi, dan batas kompensasi.
+
+Handoff mencatat pemeriksaan lokal Go, race, frontend, migrasi, dan paket yang lulus. Dokumen yang sama mencatat bahwa kualifikasi pada host Docker nyata, live upgrade, dan penerimaan browser belum dilakukan untuk kandidat tersebut. Penerimaan production/stable masih terbuka.
+
+Pencapaian engineering-nya adalah membangun dan mengembangkan sistem pengiriman software internal di bawah batasan operasional nyata. Batas kualifikasi saat ini juga menjadi bagian ceritanya. Konfigurasi pelanggan, kredensial, dan data operasional internal tidak dipublikasikan dalam case study ini.

@@ -1,3 +1,7 @@
+## Pilihan terarah lebih berguna daripada daftar panjang
+
+Menemukan ribuan peluang belum menjelaskan mana yang layak diprioritaskan. MagangRadar dimulai dari CV, menyaring kumpulan lowongan terindeks, lalu menjelaskan rekomendasinya. Angka 21.985 menggambarkan snapshot dataset, bukan jumlah pengguna atau lowongan yang masih terbuka hari ini.
+
 ## Masalah yang diselesaikan
 
 Katalog berisi puluhan ribu lowongan secara teknis bisa dicari, tetapi tetap sulit diprioritaskan. Kandidat perlu mengetahui peluang mana yang sesuai dengan bukti pada CV, mana yang kompetisinya tinggi, gap apa yang masih ada, dan apa yang perlu diperbaiki sebelum melamar.

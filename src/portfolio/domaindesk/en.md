@@ -1,3 +1,7 @@
+## One small task, repeated many times
+
+Choosing a name for a website often means checking one candidate after another. DomainDesk puts those checks in one place: enter a batch, inspect the results, and export the useful rows. It checks availability information; it does not register or reserve a domain.
+
 ## The repetitive problem
 
 Checking one domain is trivial. Checking dozens of product, campaign, or brand ideas one by one is slow and produces messy notes. DomainDesk turns the process into a single batch workflow without requiring a login, API key, database, or continuously running application backend.

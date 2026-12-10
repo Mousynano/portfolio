@@ -1,32 +1,11 @@
-# Image resources
+# Portfolio images
 
-The visual system uses simple dark technical diagrams. Each image should communicate one workflow with as few elements as possible.
+`doodles/maker-at-work.png` is an original generated editorial hero illustration. It is imaginative, not a portrait of Fauzi. It was made with the built-in image generator and copied into this project as a production asset.
 
-## Naming
+The nine `projects/*/cover.svg` files are native vector concept diagrams. Their compositions differ: delivery destinations, door access, following-distance simulation, CV shortlisting, domain inspection, local device control, evidence review, obstacle navigation, and water measurement. These covers contain no baked-in labels; the website supplies localized alt text and captions.
 
-```text
-src/images/projects/<slug>.svg
-src/images/projects/<slug>-demo-frame.svg
-```
+Existing WebP product screenshots remain in their original project directories. Concept illustrations are not experimental results or screenshots.
 
-## Intended use
+## Hero prompt
 
-- `<slug>.svg`: homepage, Work page, and article header.
-- `<slug>-demo-frame.svg`: first usage visual inside the Markdown case study.
-
-## Replacement workflow
-
-1. Add a sanitized `.webp`, `.png`, or `.svg` to `src/images/projects/`.
-2. Update `cover:` in the project's Markdown frontmatter for the card/header image.
-3. Update the Markdown image path for the article usage frame.
-4. Run `npm run build` and `npm run check`.
-
-## Visual rule
-
-Prefer a three-part story:
-
-```text
-input → system action → useful output
-```
-
-Use one accent per important step. Avoid decorative nodes that do not explain the product. The diagram is evidence, not a Where's Waldo page for backend engineers.
+Use case: illustration-story. Asset type: wide portfolio website hero illustration, landscape 3:2 composition. Create an original warm hand-drawn editorial doodle, clear black felt-pen outlines with slight human irregularity, very flat sparse lavender, peach and pale blue marker fills on a perfectly flat warm ivory #FAF8F2 background. Scene: a friendly young software maker with short messy dark hair sitting at a simple laptop at an ordinary desk, one small plant and coffee cup. Nearby on the same desk a tiny stack of two servers and a small controller device; three simple looping hand-drawn connector lines visually connect laptop, servers, and device. A couple of small playful four-point sparkles. The person has a simplified round face, thoughtful friendly expression and lavender shirt, approachable human proportions. Mature editorial notebook drawing, generous negative space, large clear objects, no dense infographic. The image is an imaginative illustration, not a portrait of a real person. No text, no words, no letters, no logos, no brand mascots, no gradients, no 3D, no photorealism, no futuristic displays, no glowing neon. Keep drawing inside generous clean ivory margins so it blends into an ivory webpage.

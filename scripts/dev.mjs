@@ -6,7 +6,13 @@ import { fileURLToPath } from 'node:url';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const dist = path.join(root, 'dist');
-const port = Number(process.env.PORT || 4173);
+const args = process.argv.slice(2);
+const option = (name, fallback) => {
+  const index = args.indexOf(name);
+  return index >= 0 ? args[index + 1] : fallback;
+};
+const port = Number(process.env.PORT || option('--port', '4173'));
+const host = option('--host', '127.0.0.1');
 let building = false;
 let pending = false;
 
@@ -36,6 +42,7 @@ const mime = {
   '.jpg': 'image/jpeg',
   '.jpeg': 'image/jpeg',
   '.webp': 'image/webp',
+  '.woff': 'font/woff',
   '.pdf': 'application/pdf',
   '.xml': 'application/xml; charset=utf-8',
   '.txt': 'text/plain; charset=utf-8'
@@ -71,4 +78,4 @@ build();
 for (const directory of ['src', 'public']) {
   watch(path.join(root, directory), { recursive: true }, () => build());
 }
-server.listen(port, () => console.log(`Development server: http://localhost:${port}`));
+server.listen(port, host, () => console.log(`Development server: http://${host}:${port}`));
